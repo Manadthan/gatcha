@@ -1,7 +1,8 @@
 # Intention — Gatcha
 
 > Étape 1 du playbook : **quoi et pourquoi**, pas encore comment.
-> Version 0.2 — 17/12/2026 — statut : **à valider** (0.2 : nom, page d'administration)
+> Version 1.0 — 17/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
+> 1.0 : questions ouvertes tranchées)
 
 ## Problème
 
@@ -41,10 +42,16 @@ aussi un **fond d'écran de smartphone**.
 | 6 | Doublons | **Jamais** : le tirage pioche parmi les cartes que l'utilisateur n'a pas encore ; une collection complète ne se tire plus |
 | 7 | Fond d'écran | **Illustration seule**, plein écran au format iPhone, sans cadre |
 | 8 | Images | **Fournies par le propriétaire** (artworks, captures) ; Claude aide à les recadrer et à les monter dans le cadre |
-| 9 | Argent | **Aucun achat** : pas de monnaie, pas de paiement (proposé par Claude, à confirmer) |
-| 10 | Stack | **Même stack** que les autres projets : Next.js, Tailwind, Supabase, Vercel (proposé par Claude, à confirmer) |
+| 9 | Argent | **Aucun achat** : pas de monnaie, pas de paiement (proposé par Claude, confirmé au merge de #2) |
+| 10 | Stack | **Même stack** que les autres projets : Next.js, Tailwind, Supabase, Vercel (proposé par Claude, confirmé au merge de #2) |
 | 11 | Nom | **Gatcha** ; dépôt GitHub `gatcha` |
 | 12 | Fabrication des collections | **Page d'administration** sur le site, réservée au propriétaire : nouvelle collection, envoi des images, aperçu de la carte et du fond d'écran, publication |
+| 13 | Cadre type | **Même cadre pour toutes les collections**, avec une **couleur d'accent propre à chaque collection** (choisie sur la page d'administration) ; éléments et dessin : maquettes |
+| 14 | Taille d'une collection | **Libre** : le propriétaire choisit le nombre de cartes à chaque collection |
+| 15 | Heure du tirage | **À minuit, heure de Paris** : une carte par jour du calendrier, même règle pour tous |
+| 16 | Jour manqué | **Perdu** : les tirages ne s'accumulent pas |
+| 17 | Annonce | **Étiquette « Nouveau »** : une collection récente apparaît en tête à la prochaine visite ; notifications plus tard, peut-être |
+| 18 | Supabase | **Schéma `gatcha` dans le projet de `mon-site-sdlc`**, comme `sega-db` (offre gratuite : 2 projets actifs) |
 
 ## Contraintes
 
@@ -56,18 +63,16 @@ aussi un **fond d'écran de smartphone**.
 - **Droits** : les illustrations appartiennent à leurs ayants droit (Nintendo, Toei, Sunrise…). Site privé
   (invités seulement), non référencé, avec la mention « projet de fan, non affilié ».
 - Mobile d'abord, thème clair / sombre, aucune donnée personnelle au-delà du compte.
+- **Comptes partagés** (décision 18) : le projet Supabase de `mon-site-sdlc` sert aussi `sega-db` ; les comptes
+  des amis y existeront donc aussi. Ces deux sites devront refuser les comptes qui ne sont pas les leurs
+  (à concevoir dans DESIGN, petites PR dans ces dépôts).
 
-## Questions ouvertes (à trancher avant ou pendant la spec)
+## Questions ouvertes
 
-1. ~~Nom du site~~ → décision 11.
-2. **Cadre type** : quels éléments (nom de la carte, collection, numéro « 3 / 24 », logo) ? Une couleur
-   propre à chaque collection, ou un cadre identique partout ? → maquettes.
-3. **Taille d'une collection** : nombre de cartes conseillé (10 ? 30 ?).
-4. **Heure du nouveau tirage** : minuit, heure de Paris ? Tirage manqué perdu, ou cumulable ?
-5. ~~Fabrication des collections~~ → décision 12.
-6. **Annonce d'une nouvelle collection** aux amis (rien, bandeau sur le site, notification) ?
-7. **Supabase** : nouveau projet, ou schéma dédié dans un projet existant (comme sega-db) ?
+Toutes tranchées le 17/12/2026 (décisions 11 à 18). Reste à faire avant la spec : un **essai sur l'iPhone**
+(une vraie illustration montée en carte, puis enregistrée dans Photos depuis Safari), leçon 7 du playbook.
 
 ## Hors périmètre (pour l'instant)
 
-Échanges de cartes entre amis, raretés, doublons, monnaie ou achats, application native.
+Échanges de cartes entre amis, raretés, doublons, tirages cumulés, monnaie ou achats, notifications,
+application native.
