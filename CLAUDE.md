@@ -1,0 +1,48 @@
+# CLAUDE.md — Gatcha
+
+Lu par Claude au début de chaque session. Court par principe : les détails sont dans les documents.
+
+## Objectif
+
+Site de **cartes à tirer** : chaque jour, un ami invité tire **une carte** dans la collection de son choix
+(jeux vidéo, mangas, films : *Zelda: The Minish Cap*, *DBZ film 13*, *Cowboy Bebop, le film*…). Toutes les
+cartes partagent un **cadre type** ; un clic sur une carte ouvre l'**illustration plein écran au format iPhone**,
+à enregistrer comme fond d'écran. Le propriétaire crée les collections depuis une **page d'administration**.
+
+**Projet d'apprentissage** du SDLC avec Claude : explique brièvement *pourquoi* tu fais chaque choix et fais
+valider les décisions importantes (questions à choix). Le propriétaire travaille surtout depuis l'app Claude sur
+**iPhone 12 mini** (375 × 812, Safari iOS) : réponses courtes, pas de commandes à taper sur son ordinateur.
+Interface en **français**.
+
+## Méthode
+
+Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → PR → revue → déploiement → bilan.
+
+## Documents de référence
+
+| Fichier | Contenu | Statut |
+|---|---|---|
+| `PLAYBOOK.md` | Méthode SDLC appliquée au projet | v1.0 à valider |
+| `intent/intent.md` | Problème, résultat attendu, décisions, questions ouvertes | v0.2 à valider |
+
+## Règles de travail
+
+- **Jamais de commit direct sur `main`** (seule exception : le commit de départ du dépôt vide, 17/12/2026).
+  Une issue → une branche → une PR → revue du propriétaire → merge par le propriétaire.
+- Branches : `feat/us-xx-…`, `fix/…`, `docs/…`, `chore/…`. Commits **Conventional Commits**.
+- PR petites (< 300 lignes), décrivent les critères couverts **et ce qui n'a pas été vérifié**.
+- **Donner le lien de prévisualisation Vercel dès l'ouverture d'une PR** (une fois le projet Vercel créé) :
+  `https://gatcha-git-<branche, / remplacés par ->-manadthan.vercel.app`.
+- **Plan validé avant de coder** chaque étape. Toute fonctionnalité arrive avec ses tests ; CI verte avant merge.
+- Bug : d'abord un test qui échoue, puis la correction sans modifier le test.
+- Aucun secret dans le dépôt. Une demande qui contredit l'intention, SPEC ou DESIGN : le signaler et mettre le
+  document à jour d'abord.
+- Prettier seulement sur les `.ts`/`.tsx` modifiés, jamais sur `docs/*.md`.
+
+## Avancement
+
+- [ ] Phase 1 — Intention : `intent/intent.md`
+- [ ] Phase 2 — Spec, design, maquettes (dont le **cadre type**)
+- [ ] Phase 3 — Issues de l'étape 1
+- [ ] Phase 4+ — Développement par étapes
+- [ ] Bilan : `docs/BILAN.md`
