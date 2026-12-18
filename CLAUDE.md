@@ -27,6 +27,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
 | `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.0 validée |
 | `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v1.0 validée |
+| `docs/avancement/` | Plan et avancement de l'étape en cours (un fichier par étape) | à jour |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 
 ## Règles de travail
@@ -49,4 +50,5 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 - [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec v1.0 et design v1.0 validés ; maquettes (dont le **cadre type**) à faire
 - [ ] Phase 3 — Issues de l'étape 1
 - [ ] Phase 4+ — Développement par étapes
+  - [ ] Étape 1 — Socle : plan `docs/avancement/etape-01.md`
 - [ ] Bilan : `docs/BILAN.md`
