@@ -16,3 +16,16 @@ Projet d'apprentissage du cycle de développement avec Claude : voir [`PLAYBOOK.
 | [`docs/MAQUETTES.md`](docs/MAQUETTES.md) | Maquettes des écrans (iPhone 12 mini) |
 | [`CLAUDE.md`](CLAUDE.md) | Règles de travail, lu par Claude à chaque session |
 
+
+## Démarrer
+
+Node 24 (`.nvmrc`), puis :
+
+```
+npm install
+npm run dev     # http://localhost:3000
+npm run check   # lint + types
+npm run build   # build de production
+```
+
+Aucune variable d'environnement à l'étape 1 (voir `.env.example`).

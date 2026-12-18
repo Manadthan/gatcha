@@ -72,3 +72,10 @@ Les autres réglages (schéma exposé `gatcha` dans Supabase, secrets GitHub, va
 - Partir d'un modèle `create-next-app` sans le relire : on écrit les fichiers nécessaires seulement, alignés sur nintendo-db.
 - Supabase dès l'étape 1 : la connexion et le schéma `gatcha` forment l'étape 2.
 - Tester le partage seulement à l'étape 5 : trop tard si ADR-06 ne tient pas.
+
+## Suivi
+
+- Plan validé par le merge de #18 (18/12), essai du partage compris.
+- [ ] #19 — socle Next.js
+- [ ] #20 — tests et CI
+- [ ] #21 — essai du partage natif
