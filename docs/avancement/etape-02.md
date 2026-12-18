@@ -24,7 +24,7 @@ Les amis arrivent à l'étape 6, les cartes aux étapes 3 et 4.
 ### 2. `chore: désigner le propriétaire` (≈ 80 lignes)
 | Fichier | Rôle |
 |---|---|
-| `.github/workflows/proprietaire.yml` | Tâche GitHub **lancée à la main** (Actions → « Propriétaire » → Run workflow), avec ton e-mail et ton pseudo **tapés dans le formulaire** (jamais écrits dans le dépôt, masqués dans le journal). Elle donne à ton compte ses trois sites (`["mon-site-sdlc", "sega-db", "gatcha"]`, ADR-03 étape 1) et crée ta ligne `membres` en `proprietaire`. Relançable sans effet de bord |
+| `.github/workflows/proprietaire.yml`, `scripts/proprietaire.mjs` (+ test) | Tâche GitHub **lancée à la main** (Actions → « Propriétaire » → Run workflow), avec ton e-mail et ton pseudo **tapés dans le formulaire** (jamais écrits dans le dépôt, masqués dans le journal). Elle donne à ton compte ses trois sites (`["mon-site-sdlc", "sega-db", "gatcha"]`, ADR-03 étape 1) et crée ta ligne `membres` en `proprietaire`. Relançable sans effet de bord |
 
 ### 3. `feat(US-03): connexion du propriétaire` (≈ 290 lignes)
 | Fichier | Rôle |

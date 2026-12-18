@@ -1,0 +1,40 @@
+name: Propriétaire
+
+# ADR-03 (point 1) et étape 2 du plan : désigne le compte du propriétaire de Gatcha, une fois, après le premier
+# déploiement du schéma. Lancée à la main : Actions → « Propriétaire » → Run workflow. L'e-mail est tapé dans le
+# formulaire, jamais écrit dans le dépôt, et masqué dans le journal. Relançable sans effet de bord.
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "E-mail de ton compte (celui de mon-site-sdlc)"
+        required: true
+        type: string
+      pseudo:
+        description: "Pseudo : 3 à 20 lettres, chiffres ou tirets"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  proprietaire:
+    name: Désigner le propriétaire
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Valeurs du formulaire passées par l'environnement, jamais collées dans une commande (pas d'injection).
+      EMAIL: ${{ inputs.email }}
+      PSEUDO: ${{ inputs.pseudo }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Masquer l'e-mail dans le journal
+        run: echo "::add-mask::$EMAIL"
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Donner ses trois sites au compte et créer sa ligne membres
+        run: node scripts/proprietaire.mjs
