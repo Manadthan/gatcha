@@ -18,3 +18,10 @@ export async function pseudoConnecte(): Promise<string> {
     .maybeSingle();
   return data?.pseudo ?? user.email?.split("@")[0] ?? "?";
 }
+
+/** Rôle « proprietaire » vérifié en base (gatcha.est_proprietaire(), jeton « gatcha » compris), pas dans la session. */
+export async function estProprietaire(): Promise<boolean> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("est_proprietaire");
+  return !error && data === true;
+}

@@ -7,6 +7,13 @@ export const PROPRIETAIRE_TEST = {
   pseudo: "Patron",
 } as const;
 
+/** Ami invité : accès « gatcha », rôle « ami » (pas propriétaire). */
+export const AMI_TEST = {
+  email: "e2e-ami@exemple.fr",
+  password: "Mot-de-passe-e2e-44",
+  pseudo: "Lea-64",
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",
