@@ -13,6 +13,6 @@ Projet d'apprentissage du cycle de développement avec Claude : voir [`PLAYBOOK.
 | [`intent/intent.md`](intent/intent.md) | Pourquoi ce site, décisions de départ |
 | [`docs/SPEC.md`](docs/SPEC.md) | User stories et critères d'acceptation |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Stack, décisions techniques (ADR), données, tests, plan |
+| [`docs/MAQUETTES.md`](docs/MAQUETTES.md) | Maquettes des écrans (iPhone 12 mini) |
 | [`CLAUDE.md`](CLAUDE.md) | Règles de travail, lu par Claude à chaque session |
 
-Maquettes à venir.
