@@ -11,6 +11,7 @@ Projet d'apprentissage du cycle de développement avec Claude : voir [`PLAYBOOK.
 | Document | Contenu |
 |---|---|
 | [`intent/intent.md`](intent/intent.md) | Pourquoi ce site, décisions de départ |
+| [`docs/SPEC.md`](docs/SPEC.md) | User stories et critères d'acceptation |
 | [`CLAUDE.md`](CLAUDE.md) | Règles de travail, lu par Claude à chaque session |
 
-Spec, design et maquettes suivront, une fois l'intention validée.
+Design et maquettes suivront, une fois la spec validée.
