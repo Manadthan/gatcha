@@ -36,7 +36,8 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 - **Jamais de commit direct sur `main`** (seule exception : le commit de départ du dépôt vide, 17/12/2026).
   Une issue → une branche → une PR → revue du propriétaire → merge par le propriétaire.
 - Branches : `feat/us-xx-…`, `fix/…`, `docs/…`, `chore/…`. Commits **Conventional Commits**.
-- PR petites (< 300 lignes), décrivent les critères couverts **et ce qui n'a pas été vérifié**.
+- PR petites : **< 300 lignes de code, tests non comptés** (choix du 18/12 ; au-delà, découper). Elles décrivent les
+  critères couverts **et ce qui n'a pas été vérifié**.
 - **Donner le lien de prévisualisation Vercel dès l'ouverture d'une PR** (une fois le projet Vercel créé) :
   `https://gatcha-git-<branche, / remplacés par ->-manadthan.vercel.app`.
 - **Plan validé avant de coder** chaque étape. Toute fonctionnalité arrive avec ses tests ; CI verte avant merge.
@@ -58,6 +59,7 @@ npm run check      # lint + types + tests unitaires : avant chaque commit, sorti
 npm run build      # build de production
 npm run e2e        # Playwright 390 × 844 (iPhone 13) sur le build (Chromium ici ; WebKit seulement en CI) ;
                    # base locale requise : npx supabase start, puis .env.local (voir .env.example)
+npm run collections  # images des collections (public/c/) et manifeste ; --verifier : contrôle sans rien écrire (CI)
 npm run db:start   # base Supabase locale (Docker) ; dans la session de Claude, lancer `dockerd` d'abord
 npm run db:test    # tests pgTAP (supabase/tests/database/)
 npm run db:types   # régénérer src/types/database.ts après une migration

@@ -36,21 +36,27 @@ collections/minish-cap/
 
 ## Issues et PR (dans cet ordre)
 
-### 1. `feat(US-10): format des collections et cadrage` (≈ 220 lignes, tests compris)
+### 1. `feat(US-10): format des collections et cadrage` (≈ 220 lignes de code)
 | Fichier | Rôle |
 |---|---|
 | `src/lib/collections/format.ts` (+ tests) | Lecture et contrôle de `collection.json` : nom, œuvre, accent `#rrggbb`, au moins une carte, titre non vide, numéros entiers uniques, cadrage entre 0 et 100 ; messages en français. Sans import : lu aussi par les scripts |
 | `src/lib/collections/cadrage.ts` (+ tests) | Rectangle de découpe d'un format (carte, fond d'écran) autour du point de cadrage, collé au bord s'il dépasse ; illustrations en hauteur et en largeur |
 
-### 2. `feat(US-10): script de préparation des images et contrôle en CI` (≈ 290 lignes)
+### 2. `feat(US-10): script de préparation des images et contrôle en CI` (≈ 270 lignes de code)
 | Fichier | Rôle |
 |---|---|
-| `scripts/collections.mjs` (+ test sur une collection fabriquée) | `npm run collections` (sharp, ADR-02) : pour chaque carte, la carte en WebP 360 et 1 080 px de large, le fond d'écran 1179 × 2556 en JPEG qualité 90, le logo en WebP 400 px, dans `public/c/` ; nom = empreinte SHA-256 (illustration + cadrage + version du script) ; fichiers devenus inutiles supprimés. `--planche /dossier` : la planche à te montrer avant la PR |
+| `scripts/collections.mjs` (+ test sur une collection fabriquée) | `npm run collections` (sharp, ADR-02) : pour chaque carte, la carte en WebP 360 et 1 080 px de large, le fond d'écran 1179 × 2556 en JPEG qualité 90, le logo en WebP 400 px, dans `public/c/` ; nom = empreinte SHA-256 (illustration + cadrage + version du script) ; fichiers devenus inutiles supprimés |
 | `src/lib/collections/manifeste.json` | Écrit par le script : collections, titres, couleurs et adresses des fichiers. Lu **côté serveur seulement** (ADR-02) |
-| `.github/workflows/ci.yml` | Étape « Contrôle des collections » (`npm run collections -- --verifier`) : format, illustration ≥ 1 000 px de large, logo transparent, fichiers présents aux bonnes dimensions, manifeste à jour, et **aucune carte de `main` retirée ni renumérotée** (US-10) |
+| `.github/workflows/ci.yml` | Étape « Contrôle des collections » (`npm run collections -- --verifier`) : format, illustration ≥ 1 000 px de large, logo transparent, fichiers présents aux bonnes dimensions, manifeste à jour |
 | `package.json` | `sharp` en dépendance de développement (déjà présent par Next.js), script `collections` |
 
-### 3. `chore: tables collections et cartes, publication au merge` (≈ 250 lignes, types compris)
+### 2 bis. `feat(US-10): planche et cartes publiées protégées` (≈ 110 lignes de code, découpée de la PR 2 le 18/12)
+| Fichier | Rôle |
+|---|---|
+| `scripts/collections.mjs` (+ tests) | `--planche /dossier` : la planche à te montrer avant la PR (carte, fond d'écran, titre, agrandissement du fond) ; `--base origin/main` : **aucune carte de `main` retirée ni renumérotée** (US-10) |
+| `.github/workflows/ci.yml` | « Contrôle des collections » compare avec `main` |
+
+### 3. `chore: tables collections et cartes, publication au merge` (≈ 250 lignes de code, types compris)
 | Fichier | Rôle |
 |---|---|
 | `supabase/migrations/0002_collections.sql` | Tables `collections (slug, publiee_le)` et `cartes (id, collection, numero)`, unique `(collection, numero)` (DESIGN §4) ; RLS : lecture par les membres qui ont l'accès `gatcha` ; aucune écriture depuis le site |
@@ -59,7 +65,7 @@ collections/minish-cap/
 | `.github/workflows/deploy-db.yml` | Après les migrations, étape « Publier les collections » ; lancée aussi par un changement dans `collections/` |
 | `src/types/database.ts` | Types régénérés |
 
-### 4. `feat(US-10): carte et page Aperçu` (≈ 290 lignes)
+### 4. `feat(US-10): carte et page Aperçu` (≈ 290 lignes de code)
 | Fichier | Rôle |
 |---|---|
 | `src/components/Carte.tsx` + `globals.css` | Recto du **cadre type** (ADR-07, valeurs de la maquette) : illustration, logo centré en haut, titre, « N° 3 / 4 », « GATCHA » doré |
@@ -96,7 +102,7 @@ Aucun nouveau : la publication utilise les secrets de l'étape 2.
 | Carte publiée retirée ou renumérotée par erreur (historiques cassés) | Contrôle en CI contre `main` ; et la publication n'efface jamais rien en base |
 | Adresse d'une image devinée | Empreinte SHA-256 dans le nom ; manifeste jamais envoyé au navigateur, sauf à toi dans l'Aperçu |
 | Dépôt qui grossit | ≈ 1,2 Mo par carte (illustration, 2 cartes, fond d'écran) ; illustrations réduites à 2 000 px au plus |
-| PR plus grosses que prévu (#34, étape 2 : ≈ 290 lignes annoncées, ≈ 980 réelles dont 370 de tests) | Estimations ci-dessus **tests compris** ; découpage en 5 PR |
+| PR plus grosses que prévu (#34, étape 2 : ≈ 290 lignes annoncées, ≈ 980 réelles dont 370 de tests) | Limite de 300 lignes **de code, tests non comptés** (ton choix du 18/12) ; une PR découpée dès que son code dépasse (PR 2 → 2 et 2 bis) |
 
 ## Options écartées
 
