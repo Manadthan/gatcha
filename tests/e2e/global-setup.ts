@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { AMI_TEST, AUTRE_SITE_TEST, PROPRIETAIRE_TEST } from "./comptes";
 
 /**
  * Crée les comptes de test sur la base Supabase locale (inscriptions fermées : API d'administration) : le
  * propriétaire et un ami, avec l'accès « gatcha » (ADR-03) et leur ligne membres, et un compte d'un autre site.
+ * Publie les collections du manifeste (comme deploy-db.yml) et efface les tirages des comptes de test (une carte
+ * par jour : chaque lancement repart de zéro, étape 4).
  */
 export default async function globalSetup() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -30,6 +33,7 @@ export default async function globalSetup() {
   ];
   const { data: existants, error } = await admin.auth.admin.listUsers();
   if (error) throw error;
+  const membres: string[] = [];
   for (const compteTest of comptes) {
     const { email, password, sites } = compteTest;
     const compte = existants.users.find((u) => u.email === email);
@@ -46,6 +50,7 @@ export default async function globalSetup() {
         });
     if (e) throw e;
     if ("role" in compteTest) {
+      membres.push(data.user.id);
       const { error: e2 } = await admin.schema("gatcha").from("membres").upsert(
         {
           user_id: data.user.id,
@@ -57,4 +62,37 @@ export default async function globalSetup() {
       if (e2) throw e2;
     }
   }
+
+  const gatcha = admin.schema("gatcha");
+  const { error: e3 } = await gatcha
+    .from("tirages")
+    .delete()
+    .in("user_id", membres);
+  if (e3) throw e3;
+
+  // Publiées « aujourd'hui » : étiquette « Nouveau » quelle que soit l'ancienneté de la base locale.
+  const {
+    collections,
+  }: {
+    collections: { slug: string; cartes: { id: string; numero: number }[] }[];
+  } = JSON.parse(readFileSync("src/lib/collections/manifeste.json", "utf8"));
+  if (collections.length === 0) return;
+  const { error: e4 } = await gatcha.from("collections").upsert(
+    collections.map((c) => ({
+      slug: c.slug,
+      publiee_le: new Date().toISOString(),
+    })),
+  );
+  if (e4) throw e4;
+  const { error: e5 } = await gatcha.from("cartes").upsert(
+    collections.flatMap((c) =>
+      c.cartes.map((carte) => ({
+        id: carte.id,
+        collection: c.slug,
+        numero: carte.numero,
+      })),
+    ),
+    { ignoreDuplicates: true },
+  );
+  if (e5) throw e5;
 }
