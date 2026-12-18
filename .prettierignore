@@ -1,0 +1,3 @@
+# Documents écrits à la main : jamais reformatés (CLAUDE.md, règles de travail).
+*.md
+docs/

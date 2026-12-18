@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+ * Couleurs de docs/MAQUETTES.md (choix 2), utilisables en classes Tailwind (bg-fond, text-or-texte…).
+ * Jamais de couleur en dur dans un composant. Les cartes, elles, gardent leurs couleurs dans les deux thèmes (US-11).
+ */
+@theme {
+  --color-fond: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-bordure: #e3dfd6;
+  --color-texte: #16191d;
+  --color-doux: #5d636b;
+  /* Or du liseré des cartes : boutons principaux. */
+  --color-or: #e9c25a;
+  /* Or lisible sur le fond (marque, liens) : plus foncé en clair. */
+  --color-or-texte: #9a7414;
+  /* Texte posé sur un bouton or. */
+  --color-sur-or: #1a1406;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Thème sombre (US-11) : suit le réglage de l'iPhone. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fond: #0e1116;
+    --color-surface: #171c23;
+    --color-bordure: #262d36;
+    --color-texte: #f3f1ea;
+    --color-doux: #a3a9b3;
+    --color-or-texte: #e9c25a;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
