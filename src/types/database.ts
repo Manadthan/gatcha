@@ -9,6 +9,49 @@ export type Json =
 export type Database = {
   gatcha: {
     Tables: {
+      cartes: {
+        Row: {
+          collection: string;
+          id: string;
+          numero: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          collection: string;
+          id: string;
+          numero: number;
+        };
+        Update: {
+          collection?: string;
+          id?: string;
+          numero?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "cartes_collection_fkey";
+            columns: ["collection"];
+            isOneToOne: false;
+            referencedRelation: "collections";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
+      collections: {
+        Row: {
+          publiee_le: string;
+          slug: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          publiee_le?: string;
+          slug: string;
+        };
+        Update: {
+          publiee_le?: string;
+          slug?: string;
+        };
+        Relationships: [];
+      };
       membres: {
         Row: {
           cree_le: string;
