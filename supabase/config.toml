@@ -1,0 +1,21 @@
+# Base Supabase locale (Docker) : CI et tests seulement. La production est le projet de mon-site-sdlc, où Gatcha
+# n'occupe que le schéma `gatcha` (DESIGN §2).
+project_id = "gatcha"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "gatcha", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3100"
+# Comptes créés par le serveur seulement (ADR-05) : aucune inscription libre.
+enable_signup = false

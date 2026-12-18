@@ -77,3 +77,10 @@ La page d'essai du partage (#26) reste derrière la garde ; elle part à l'étap
   `nintendo-db`, pas à celui de `mon-site-sdlc` (vérifié le 18/12).
 - **Toutes les tables dès maintenant** : `collections` et `cartes` arrivent avec l'étape 3, `tirages` avec la 4,
   `invitations` avec la 6, chacune avec ses tests.
+
+## Suivi
+
+- Plan validé par le merge de #28 (18/12) ; désignation du propriétaire : tâche GitHub (choix du 18/12).
+- [ ] #29 — schéma `gatcha`, déploiement et tests de la base
+- [ ] #30 — désigner le propriétaire
+- [ ] #31 — connexion (US-03)
