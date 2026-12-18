@@ -23,7 +23,8 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | Fichier | Contenu | Statut |
 |---|---|---|
 | `PLAYBOOK.md` | Méthode SDLC appliquée au projet | v1.0 à valider |
-| `intent/intent.md` | Problème, résultat attendu, décisions | v1.0 validée |
+| `intent/intent.md` | Problème, résultat attendu, décisions | v1.1 validée |
+| `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 
 ## Règles de travail
 
@@ -41,8 +42,8 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 
 ## Avancement
 
-- [x] Phase 1 — Intention : `intent/intent.md` v1.0
-- [ ] Phase 2 — Essai sur l'iPhone (carte + fond d'écran), puis spec, design, maquettes (dont le **cadre type**)
+- [x] Phase 1 — Intention : `intent/intent.md` v1.1
+- [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec, design, maquettes (dont le **cadre type**) à faire
 - [ ] Phase 3 — Issues de l'étape 1
 - [ ] Phase 4+ — Développement par étapes
 - [ ] Bilan : `docs/BILAN.md`
