@@ -26,7 +26,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm run check   # lint + types + tests unitaires (Vitest)
 npm run build   # build de production
-npm run e2e     # tests Playwright sur un iPhone 13 simulé
+npm run e2e     # tests Playwright sur un iPhone 13 simulé (base Supabase locale requise, voir .env.example)
 npm run db:start  # base Supabase locale (Docker)
 npm run db:test   # tests pgTAP de la base
 ```
