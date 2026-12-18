@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
-import { AUTRE_SITE_TEST, PROPRIETAIRE_TEST } from "./comptes";
+import { AMI_TEST, AUTRE_SITE_TEST, PROPRIETAIRE_TEST } from "./comptes";
 
 /**
  * Crée les comptes de test sur la base Supabase locale (inscriptions fermées : API d'administration) : le
- * propriétaire, avec l'accès « gatcha » (ADR-03) et sa ligne membres, et un compte d'un autre site.
+ * propriétaire et un ami, avec l'accès « gatcha » (ADR-03) et leur ligne membres, et un compte d'un autre site.
  */
 export default async function globalSetup() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -24,12 +24,14 @@ export default async function globalSetup() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const comptes = [
-    { ...PROPRIETAIRE_TEST, sites: ["gatcha"] },
+    { ...PROPRIETAIRE_TEST, sites: ["gatcha"], role: "proprietaire" as const },
+    { ...AMI_TEST, sites: ["gatcha"], role: "ami" as const },
     { ...AUTRE_SITE_TEST, sites: ["mon-site-sdlc"] },
   ];
   const { data: existants, error } = await admin.auth.admin.listUsers();
   if (error) throw error;
-  for (const { email, password, sites } of comptes) {
+  for (const compteTest of comptes) {
+    const { email, password, sites } = compteTest;
     const compte = existants.users.find((u) => u.email === email);
     const { data, error: e } = compte
       ? await admin.auth.admin.updateUserById(compte.id, {
@@ -43,12 +45,12 @@ export default async function globalSetup() {
           app_metadata: { sites },
         });
     if (e) throw e;
-    if (email === PROPRIETAIRE_TEST.email) {
+    if ("role" in compteTest) {
       const { error: e2 } = await admin.schema("gatcha").from("membres").upsert(
         {
           user_id: data.user.id,
-          pseudo: PROPRIETAIRE_TEST.pseudo,
-          role: "proprietaire",
+          pseudo: compteTest.pseudo,
+          role: compteTest.role,
         },
         { onConflict: "user_id" },
       );
