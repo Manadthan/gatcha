@@ -27,7 +27,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
 | `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.0 validée |
 | `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v1.0 validée |
-| `docs/MAQUETTES.md` | 10 écrans iPhone (`docs/maquettes/`) et choix de mise en page | v0.1 à valider |
+| `docs/MAQUETTES.md` | 10 écrans iPhone (`docs/maquettes/`) et choix de mise en page | v1.0 validée |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 | `docs/avancement/` | Plan et avancement de l'étape en cours (un fichier par étape) | à jour |
 
@@ -45,11 +45,23 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
   document à jour d'abord.
 - Prettier seulement sur les `.ts`/`.tsx` modifiés, jamais sur `docs/*.md`.
 
+## Stack et commandes
+
+Next.js 16 (App Router, TypeScript strict) · Tailwind 4 · ESLint · Prettier ; Vercel (région Paris `cdg1`,
+`vercel.json`). Couleurs en jetons clair/sombre dans `src/app/globals.css` (`fond`, `surface`, `bordure`, `texte`,
+`doux`, `or`, `or-texte`, `sur-or`) : jamais de couleur en dur dans un composant.
+
+```
+npm run dev        # serveur local
+npm run check      # lint + types : avant chaque commit, sortie montrée
+npm run build      # build de production
+```
+
 ## Avancement
 
 - [x] Phase 1 — Intention : `intent/intent.md` v1.2
-- [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec v1.0 et design v1.0 validés ; maquettes en relecture (dont le **cadre type**) à faire
-- [ ] Phase 3 — Issues de l'étape 1
+- [x] Phase 2 — Essai sur l'iPhone (17/12) ; spec v1.0, design v1.0 et maquettes v1.0 (dont le **cadre type**) validés
+- [x] Phase 3 — Issues de l'étape 1 (#19 à #21), milestone « Étape 1 — Socle »
 - [ ] Phase 4+ — Développement par étapes
   - [ ] Étape 1 — Socle : plan `docs/avancement/etape-01.md`
 - [ ] Bilan : `docs/BILAN.md`

@@ -3,7 +3,7 @@
 > Étape 2 du playbook : les écrans principaux sur la largeur iPhone 12 mini (375 × 812), avant le développement.
 > Source : `docs/SPEC.md` v1.0, `docs/DESIGN.md` v1.0, cadre de `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 0.1 — 18/12/2026 — statut : **à valider**
+> Version 1.0 — 18/12/2026 — statut : **validée** (merge de #16)
 
 Images dans `docs/maquettes/` (WebP, 750 × 1624). Thème **sombre** montré partout, **clair** sur l'accueil (US-11).
 Les collections *L'Attaque du dragon* et *Cowboy Bebop, le film* sont des **exemples** (dos de carte seulement :
