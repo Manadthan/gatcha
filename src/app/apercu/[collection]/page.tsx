@@ -2,27 +2,35 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Carte } from "@/components/Carte";
 import { estProprietaire } from "@/lib/auth/membre";
-import { carteDuFond, libellePublication } from "@/lib/collections/apercu";
+import { carteParNumero, libellePublication } from "@/lib/collections/apercu";
 import {
   collectionDuDepot,
   datesDePublication,
 } from "@/lib/collections/catalogue";
 
-// Largeur d'une carte : 3 par ligne sur l'iPhone 13 (390 px, marges de 16 px, écarts de 10 px).
+// Largeur d'une carte : 3 par ligne sur l'iPhone 13 (390 px, marges de 16 px, écarts de 10 px) ; en grand, presque
+// toute la largeur.
 const LARGEUR = 112;
+const LARGEUR_GRANDE = 340;
 
-// Aperçu d'une collection (US-10) : toi seul ; toutes ses cartes, et leur fond d'écran plein écran (`?fond=3`).
+// Aperçu d'une collection (US-10) : toi seul ; toutes ses cartes. Toucher une carte l'affiche en grand (`?carte=3`),
+// toucher la carte en grand ouvre son fond d'écran plein écran (`?fond=3`, demande du 18/12).
 export default async function ApercuCollection({
   params,
   searchParams,
 }: {
   params: Promise<{ collection: string }>;
-  searchParams: Promise<{ fond?: string | string[] }>;
+  searchParams: Promise<{
+    carte?: string | string[];
+    fond?: string | string[];
+  }>;
 }) {
   if (!(await estProprietaire())) notFound();
   const collection = collectionDuDepot((await params).collection);
   if (!collection) notFound();
-  const fond = carteDuFond(collection, (await searchParams).fond);
+  const recherche = await searchParams;
+  const fond = carteParNumero(collection, recherche.fond);
+  const enGrand = fond ? null : carteParNumero(collection, recherche.carte);
   const dates = await datesDePublication();
   const total = collection.cartes.length;
   const adresse = `/apercu/${collection.slug}`;
@@ -44,9 +52,9 @@ export default async function ApercuCollection({
         {collection.cartes.map((carte) => (
           <li key={carte.id}>
             <Link
-              href={`${adresse}?fond=${carte.numero}`}
+              href={`${adresse}?carte=${carte.numero}`}
               scroll={false}
-              aria-label={`Fond d'écran : ${carte.titre}`}
+              aria-label={`Carte en grand : ${carte.titre}`}
             >
               <Carte
                 carte={carte}
@@ -59,6 +67,31 @@ export default async function ApercuCollection({
           </li>
         ))}
       </ul>
+      {enGrand && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Carte : ${enGrand.titre}`}
+          className="plein-ecran grid place-items-center"
+        >
+          <Link
+            href={`${adresse}?fond=${enGrand.numero}`}
+            scroll={false}
+            aria-label={`Fond d'écran : ${enGrand.titre}`}
+          >
+            <Carte
+              carte={enGrand}
+              total={total}
+              accent={collection.accent}
+              logo={collection.logo}
+              largeur={LARGEUR_GRANDE}
+            />
+          </Link>
+          <Link href={adresse} scroll={false} className="plein-ecran-fermer">
+            Fermer
+          </Link>
+        </div>
+      )}
       {fond && (
         <div
           role="dialog"

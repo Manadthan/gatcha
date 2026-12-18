@@ -36,11 +36,11 @@ export function libellePublication(publieeLe: string | undefined): string {
     : "Pas encore publiée";
 }
 
-/** Carte dont le fond d'écran est ouvert (`?fond=3`) ; null si absent ou inconnu. */
-export function carteDuFond(
+/** Carte affichée en grand ou en fond d'écran (`?carte=3`, `?fond=3`) ; null si absent ou inconnu. */
+export function carteParNumero(
   collection: CollectionDuManifeste,
-  fond: string | string[] | undefined,
+  numero: string | string[] | undefined,
 ): CarteDuManifeste | null {
-  if (typeof fond !== "string" || !/^\d{1,2}$/.test(fond)) return null;
-  return collection.cartes.find((c) => c.numero === Number(fond)) ?? null;
+  if (typeof numero !== "string" || !/^\d{1,2}$/.test(numero)) return null;
+  return collection.cartes.find((c) => c.numero === Number(numero)) ?? null;
 }
