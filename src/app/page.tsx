@@ -1,17 +1,20 @@
 import { MenuCompte } from "@/components/MenuCompte";
-import { pseudoConnecte } from "@/lib/auth/membre";
+import { estProprietaire, pseudoConnecte } from "@/lib/auth/membre";
 
 // Page d'attente de l'étape 1, réservée aux membres depuis l'étape 2 (US-03) : l'accueil avec la carte du jour
 // (US-04) la remplace à l'étape 4.
 export default async function Accueil() {
-  const pseudo = await pseudoConnecte();
+  const [pseudo, proprietaire] = await Promise.all([
+    pseudoConnecte(),
+    estProprietaire(),
+  ]);
   return (
     <main className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
       <header className="flex items-center justify-between pr-2.5 pl-[18px]">
         <p className="text-[22px] leading-none font-black tracking-[0.04em] text-or-texte">
           GATCHA
         </p>
-        <MenuCompte pseudo={pseudo} />
+        <MenuCompte pseudo={pseudo} proprietaire={proprietaire} />
       </header>
       <div className="flex flex-1 flex-col items-center justify-center px-6">
         <h1 className="font-semibold">
