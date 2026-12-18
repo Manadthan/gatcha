@@ -72,4 +72,5 @@ dire « CI verte ». Installer avec **npm 11** (celui de Node 24) : npm 10 écho
 - [ ] Phase 4+ — Développement par étapes
   - [x] Étape 1 — Socle (`docs/avancement/etape-01.md`) : #22 #23 #25 #26 ; partage natif vérifié sur l'iPhone 13
   - [ ] Étape 2 — Base et connexion : plan `docs/avancement/etape-02.md`
+  - [ ] Étape 3 — Collections : plan `docs/avancement/etape-03.md`
 - [ ] Bilan : `docs/BILAN.md`
