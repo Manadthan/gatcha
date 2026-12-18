@@ -3,7 +3,12 @@
 > Étape 2 du playbook : **comment** construire ce que décrit `docs/SPEC.md` v1.0.
 > Source : `intent/intent.md` v1.2, `docs/SPEC.md` v1.0, `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 0.1 — 18/12/2026 — statut : **à valider** (questions en §10)
+> Version 1.0 — 18/12/2026 — statut : **validée** au merge de cette version
+>
+> | Version | Date | Changements |
+> |---|---|---|
+> | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : images publiques à noms introuvables (ADR-02), propriétaire seul d'abord puis les amis (§9) |
+> | 0.1 | 18/12/2026 | Première version : ADR-01 à 07, données, pages, tests, plan |
 
 ## 1. Vue d'ensemble
 
@@ -61,8 +66,8 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
   dévoilée). Seul le propriétaire voit tout, dans l'aperçu.
 - Fichiers servis par le CDN de Vercel, gardés en cache longtemps (le nom change si l'image change).
 - La CI vérifie que chaque carte a ses fichiers, aux bonnes dimensions, et que leurs noms correspondent aux sources.
-- *Écarté* : bucket privé + adresses signées (plus lent, plus de code ; voir question Q1) ; images retaillées à
-  la volée par Vercel (quota gratuit limité).
+- *Écarté* : bucket privé + adresses signées (plus lent, plus de code ; choix du propriétaire du 18/12) ; images
+  retaillées à la volée par Vercel (quota gratuit limité).
 
 ### ADR-03 — Comptes partagés avec mon-site-sdlc et sega-db : accès par site dans le jeton
 - Les trois sites partagent les **comptes Supabase**. Sans garde-fou, un ami connecté à Gatcha pourrait, avec
@@ -166,7 +171,8 @@ Toutes les pages sauf `/connexion` et `/bienvenue` exigent une session et l'acc�
 
 ## 9. Plan par étapes
 
-Chaque étape : issues, plan validé, PR courtes. Le propriétaire joue dès l'étape 4, les amis arrivent à l'étape 6.
+Chaque étape : issues, plan validé, PR courtes. **Le propriétaire seul d'abord** (choix du 18/12) : il joue dès
+l'étape 4, les amis arrivent à l'étape 6.
 
 | Étape | Contenu | US |
 |---|---|---|
@@ -185,7 +191,5 @@ clés) ; protéger `main`.
 
 ## 10. Questions
 
-1. **Images** (ADR-02) : publiques à noms introuvables (proposé : simple, rapide, en cache) ou privées avec des
-   adresses signées (plus sûr si un lien fuit, plus lent et plus de code) ?
-2. **Ordre des étapes** (§9) : toi seul d'abord (étapes 1 à 5), puis les amis (proposé : site utilisable plus
-   tôt, garde-fous faits sans urgence) ; ou les amis plus tôt ?
+Aucune : tranchées le 18/12/2026. Images **publiques à noms introuvables** (ADR-02) ; **propriétaire seul
+d'abord**, amis à l'étape 6 (§9).
