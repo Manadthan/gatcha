@@ -1,8 +1,8 @@
 # Intention — Gatcha
 
 > Étape 1 du playbook : **quoi et pourquoi**, pas encore comment.
-> Version 1.0 — 17/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
-> 1.0 : questions ouvertes tranchées)
+> Version 1.1 — 17/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
+> 1.0 : questions ouvertes tranchées ; 1.1 : essai sur l'iPhone, `docs/essais/2026-12-17-iphone.md`)
 
 ## Problème
 
@@ -52,6 +52,9 @@ aussi un **fond d'écran de smartphone**.
 | 16 | Jour manqué | **Perdu** : les tirages ne s'accumulent pas |
 | 17 | Annonce | **Étiquette « Nouveau »** : une collection récente apparaît en tête à la prochaine visite ; notifications plus tard, peut-être |
 | 18 | Supabase | **Schéma `gatcha` dans le projet de `mon-site-sdlc`**, comme `sega-db` (offre gratuite : 2 projets actifs) |
+| 19 | Format du fond d'écran (essai) | **Illustration recadrée** pour remplir l'écran (pas de bandes floues) ; la **zone gardée se choisit pour chaque carte** sur la page d'administration |
+| 20 | Brillance du cadre (essai) | **Métal** : dégradé de la couleur de la collection, bords éclairés, liseré doré ; ni reflet animé, ni holo |
+| 21 | Logo (essai) | Chaque collection a son **logo** (PNG à fond transparent), **centré en haut de la carte** ; jamais sur le fond d'écran |
 
 ## Contraintes
 
@@ -69,8 +72,8 @@ aussi un **fond d'écran de smartphone**.
 
 ## Questions ouvertes
 
-Toutes tranchées le 17/12/2026 (décisions 11 à 18). Reste à faire avant la spec : un **essai sur l'iPhone**
-(une vraie illustration montée en carte, puis enregistrée dans Photos depuis Safari), leçon 7 du playbook.
+Toutes tranchées le 17/12/2026 (décisions 11 à 18). **Essai sur l'iPhone** fait le même jour (décisions 19 à 21,
+`docs/essais/2026-12-17-iphone.md`) ; reste à vérifier l'enregistrement depuis Safari sur le vrai site.
 
 ## Hors périmètre (pour l'instant)
 
