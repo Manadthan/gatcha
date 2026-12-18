@@ -104,7 +104,8 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
   `navigator.share({ files: [fichier] })` **directement dans le toucher** (Safari exige un geste de l'utilisateur :
   attendre le téléchargement dans le gestionnaire ferait échouer le partage).
 - Sans partage de fichiers (ordinateur) : lien de téléchargement. L'appui long sur l'image reste possible.
-- À vérifier sur la première prévisualisation (essai, point non vérifié).
+- **Vérifié le 18/12** dans Safari sur l'iPhone 13 (page d'essai de #26, `docs/essais/2026-12-18-partage-iphone.md`) ;
+  reste à vérifier depuis l'icône de l'écran d'accueil (US-12).
 
 ### ADR-07 — Cartes dessinées en CSS, cadre métal tiré de la couleur de la collection
 - Cadre, liseré doré, dégradés, titre et numéro : **CSS** par-dessus l'image de la carte (ADR-02), avec les
@@ -165,7 +166,7 @@ Toutes les pages sauf `/connexion` et `/bienvenue` exigent une session et l'acc�
 | Risque | Parade |
 |---|---|
 | Un ami agit sur mon-site-sdlc ou sega-db | ADR-03, migrations là-bas **avant** la première invitation ; test pgTAP dans chaque dépôt |
-| Enregistrement refusé par Safari | ADR-06 (fichier prêt avant le toucher) ; repli appui long ; vérifié sur la 1ʳᵉ prévisualisation |
+| Enregistrement refusé par Safari | ADR-06 (fichier prêt avant le toucher) ; repli appui long ; vérifié dans Safari le 18/12 (#26) |
 | Dépôt qui grossit (images) | ≈ 1 Mo par carte toutes tailles comprises : 500 cartes ≈ 500 Mo ; sources réduites à 2 000 px au plus |
 | Droits sur les illustrations | Site privé, `noindex`, noms introuvables, mention « projet de fan » |
 | Limites gratuites (Supabase, Vercel) | Peu d'amis, images statiques en cache ; à surveiller dans le bilan |
