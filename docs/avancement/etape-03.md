@@ -112,3 +112,14 @@ Aucun nouveau : la publication utilise les secrets de l'étape 2.
   publié, et chaque build relancerait sharp.
 - **Collection d'exemple dans le dépôt pour les tests e2e** : elle serait publiée au merge. Les tests lisent le
   manifeste, quel qu'il soit.
+
+## Suivi
+
+- Plan validé par le merge de #36 (18/12) ; PR limitées à 300 lignes de code hors tests (choix du 18/12).
+- [x] PR 1 — format des collections et cadrage : #42
+- [x] PR 2 — script des images et contrôle en CI : #43 ; PR 2 bis — planche et cartes publiées protégées : #45
+- [x] PR 3 — tables `collections` et `cartes`, publication au merge : #46 ; migration 0002 appliquée en production
+- [x] PR 4 — carte et page Aperçu : #47 ; carte en grand puis fond d'écran (demande du 18/12) : #50 ; lien
+      « Aperçu » dans le menu du propriétaire : #53
+- [x] PR 5 — collection *Zelda: The Minish Cap* : #48 ; planche validée, 4 cartes publiées en production le 18/12
+- **Étape terminée le 18/12/2026.**

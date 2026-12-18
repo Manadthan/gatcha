@@ -83,6 +83,11 @@ Connexion (US-03, ADR-03) : `src/proxy.ts` garde **toutes** les pages (sauf `/co
 règles pures de `src/lib/auth/acces.ts` ; un compte doit porter `gatcha` dans `app_metadata.sites`. Clients
 Supabase : `src/lib/supabase/` (schéma `gatcha`).
 
+Collections (étape 3, ADR-01, ADR-02) : `collections/{slug}/` (`collection.json`, `logo.png`, `sources/NN.jpg`) ;
+`npm run collections` fabrique `public/c/` et `src/lib/collections/manifeste.json` (lu côté serveur seulement) ;
+publiées au merge par `deploy-db.yml` (`scripts/publier.mjs` : ajout, jamais de suppression). Recto du cadre type :
+`src/components/Carte.tsx`. Aperçu `/apercu` (propriétaire seul, `estProprietaire()`, sinon 404).
+
 ## Avancement
 
 - [x] Phase 1 — Intention : `intent/intent.md` v1.2
@@ -90,6 +95,7 @@ Supabase : `src/lib/supabase/` (schéma `gatcha`).
 - [x] Phase 3 — Issues de l'étape 1 (#19 à #21), milestone « Étape 1 — Socle »
 - [ ] Phase 4+ — Développement par étapes
   - [x] Étape 1 — Socle (`docs/avancement/etape-01.md`) : #22 #23 #25 #26 ; partage natif vérifié sur l'iPhone 13
-  - [ ] Étape 2 — Base et connexion : plan `docs/avancement/etape-02.md`
-  - [ ] Étape 3 — Collections : plan `docs/avancement/etape-03.md`
+  - [x] Étape 2 — Base et connexion (`docs/avancement/etape-02.md`) : #32 #33 #34 ; connexion vérifiée sur l'iPhone 13
+  - [x] Étape 3 — Collections (`docs/avancement/etape-03.md`) : #42 #43 #45 #46 #47 #48 #50 #53 ; *Minish Cap* publiée
+  - [ ] Étape 4 — Tirage : plan à écrire
 - [ ] Bilan : `docs/BILAN.md`
