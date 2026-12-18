@@ -81,6 +81,7 @@ La page d'essai du partage (#26) reste derrière la garde ; elle part à l'étap
 ## Suivi
 
 - Plan validé par le merge de #28 (18/12) ; désignation du propriétaire : tâche GitHub (choix du 18/12).
-- [ ] #29 — schéma `gatcha`, déploiement et tests de la base
-- [ ] #30 — désigner le propriétaire
-- [ ] #31 — connexion (US-03)
+- [x] #29 — schéma `gatcha`, déploiement et tests de la base : PR #32 ; migration 0001 appliquée en production
+- [x] #30 — désigner le propriétaire : PR #33
+- [x] #31 — connexion (US-03) : PR #34 ; connexion vérifiée sur l'iPhone 13 (18/12)
+- **Étape terminée le 18/12/2026.**
