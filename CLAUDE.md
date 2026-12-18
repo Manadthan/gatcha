@@ -26,6 +26,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | `PLAYBOOK.md` | Méthode SDLC appliquée au projet | v1.0 à valider |
 | `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
 | `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.0 validée |
+| `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v0.1 à valider |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 
 ## Règles de travail
@@ -45,7 +46,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 ## Avancement
 
 - [x] Phase 1 — Intention : `intent/intent.md` v1.2
-- [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec v1.0 validée ; design, maquettes (dont le **cadre type**) à faire
+- [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec v1.0 validée ; design en relecture ; maquettes (dont le **cadre type**) à faire
 - [ ] Phase 3 — Issues de l'étape 1
 - [ ] Phase 4+ — Développement par étapes
 - [ ] Bilan : `docs/BILAN.md`
