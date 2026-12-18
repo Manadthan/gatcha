@@ -1,10 +1,12 @@
 // Préparation des images des collections (ADR-02, docs/avancement/etape-03.md).
 //
 //   npm run collections                          fabrique les images manquantes, retire les inutiles, écrit le manifeste
-//   npm run collections -- --verifier            contrôle sans rien écrire (CI)
+//   npm run collections -- --planche /dossier    en plus, une planche PNG par collection, à montrer avant la PR
+//   npm run collections -- --verifier [--base origin/main]   contrôle sans rien écrire (CI)
 //
 // Lancé par Claude en préparant une collection : les fichiers produits sont ajoutés au dépôt (public/c/).
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -169,11 +171,60 @@ function fabriquerLogo(logo) {
     .toBuffer();
 }
 
+/** Numéros publiés sur la base (main) absents maintenant : une carte n'est jamais retirée ni renumérotée (US-10). */
+export function cartesRetirees(avant, apres) {
+  return Object.entries(avant).flatMap(([slug, nombre]) => {
+    const maintenant = apres[slug] ?? 0;
+    return maintenant >= nombre
+      ? []
+      : [
+          maintenant === 0
+            ? `${slug} : collection retirée, alors que ${nombre} cartes existent sur la branche de base.`
+            : `${slug} : ${nombre - maintenant} carte(s) retirée(s) (${nombre} sur la branche de base, ${maintenant} ici).`,
+        ];
+  });
+}
+
+function nombresSurBase(racine, base) {
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: racine, encoding: "utf8" });
+  const nombres = {};
+  for (const ligne of git(
+    "ls-tree",
+    "--name-only",
+    `${base}:collections`,
+  ).split("\n")) {
+    if (!ligne) continue;
+    try {
+      const json = JSON.parse(
+        git("show", `${base}:collections/${ligne}/collection.json`),
+      );
+      nombres[ligne] = Array.isArray(json.cartes) ? json.cartes.length : 0;
+    } catch {
+      // Dossier sans collection.json valide sur la base : rien à protéger.
+    }
+  }
+  return nombres;
+}
+
+async function lireBase(racine, base) {
+  try {
+    return nombresSurBase(racine, base);
+  } catch {
+    // Pas de dossier collections/ sur la base (avant la première collection).
+    return {};
+  }
+}
+
 /**
  * Prépare (ou vérifie, `ecrire: false`) toutes les collections de `racine`. Renvoie les erreurs, ce qui a été écrit
- * ou retiré, et les collections lues.
+ * ou retiré, et les collections lues (pour la planche).
  */
-export async function preparer({ racine = process.cwd(), ecrire = true } = {}) {
+export async function preparer({
+  racine = process.cwd(),
+  ecrire = true,
+  base = null,
+} = {}) {
   const erreurs = [];
   const dossierCollections = join(racine, "collections");
   const slugs = existsSync(dossierCollections)
@@ -188,6 +239,13 @@ export async function preparer({ racine = process.cwd(), ecrire = true } = {}) {
     const plan = await planifier(racine, slug, erreurs);
     if (plan) plans.push(plan);
   }
+  if (base) {
+    const nombres = Object.fromEntries(
+      plans.map((p) => [p.manifeste.slug, p.manifeste.cartes.length]),
+    );
+    erreurs.push(...cartesRetirees(await lireBase(racine, base), nombres));
+  }
+
   const dossierImages = join(racine, DOSSIER_IMAGES);
   const attendus = plans.flatMap((p) => p.fichiers);
   const presents = existsSync(dossierImages)
@@ -244,10 +302,62 @@ export async function preparer({ racine = process.cwd(), ecrire = true } = {}) {
   return { erreurs, ecrits, retires: enTrop, plans };
 }
 
+/** Planche à montrer avant la PR (US-10) : chaque carte découpée, son fond d'écran, son numéro, son titre. */
+export async function planche(plan, dossierImages) {
+  const tuile = { largeur: 628, hauteur: 560 };
+  const parLigne = 2;
+  const lignes = Math.ceil(plan.cartes.length / parLigne);
+  const echapper = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const calques = [];
+  for (const [i, carte] of plan.cartes.entries()) {
+    const x = (i % parLigne) * tuile.largeur + 12;
+    const y = Math.floor(i / parLigne) * tuile.hauteur + 12;
+    const image = (adresse, hauteur) =>
+      sharp(join(dossierImages, adresse.replace("/c/", "")))
+        .resize({ height: hauteur })
+        .toBuffer();
+    calques.push({
+      input: await image(carte.carte.petite, 503),
+      left: x,
+      top: y,
+    });
+    calques.push({
+      input: await image(carte.fond, 503),
+      left: x + 372,
+      top: y,
+    });
+    const legende = `N° ${carte.numero} — ${echapper(carte.titre)} — fond × ${String(carte.agrandissementFond).replace(".", ",")}`;
+    calques.push({
+      input: Buffer.from(
+        `<svg width="590" height="36"><text x="0" y="24" font-family="sans-serif" font-size="20" fill="#f3f1ea">${legende}</text></svg>`,
+      ),
+      left: x,
+      top: y + 512,
+    });
+  }
+  return sharp({
+    create: {
+      width: tuile.largeur * parLigne + 12,
+      height: tuile.hauteur * lignes + 12,
+      channels: 3,
+      background: "#0e1116",
+    },
+  })
+    .composite(calques)
+    .png()
+    .toBuffer();
+}
+
 async function principal() {
-  const verifier = process.argv.includes("--verifier");
+  const args = process.argv.slice(2);
+  const valeur = (option) => {
+    const i = args.indexOf(option);
+    return i >= 0 ? args[i + 1] : null;
+  };
+  const verifier = args.includes("--verifier");
   const { erreurs, ecrits, retires, plans } = await preparer({
     ecrire: !verifier,
+    base: valeur("--base"),
   });
   if (erreurs.length > 0) {
     for (const erreur of erreurs) console.error(`✗ ${erreur}`);
@@ -266,6 +376,15 @@ async function principal() {
   console.log(
     `${ecrits.length} fichier(s) écrit(s), ${retires.length} retiré(s) ; manifeste à jour.`,
   );
+  const dossierPlanche = valeur("--planche");
+  if (dossierPlanche) {
+    await mkdir(dossierPlanche, { recursive: true });
+    for (const plan of plans) {
+      const chemin = join(dossierPlanche, `${plan.manifeste.slug}.png`);
+      await writeFile(chemin, await planche(plan, DOSSIER_IMAGES));
+      console.log(`Planche : ${chemin}`);
+    }
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
