@@ -43,6 +43,26 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Supabase écoute sur des ports fixes (54320-54329), dans la plage des ports temporaires de Linux : on déplace
+      # cette plage au-dessus (voir la tâche « Base de données »).
+      - name: Libérer les ports de Supabase
+        run: sudo sysctl -w net.ipv4.ip_local_port_range="60000 65000"
+      # Base Supabase locale et jetable (connexion, US-03) : jamais la base de production. Seuls la base,
+      # l'authentification et l'API sont démarrées.
+      - name: Base Supabase locale
+        run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+      - name: Variables de la base locale
+        run: |
+          npx supabase status -o env > "$RUNNER_TEMP/supabase.env"
+          set -a && . "$RUNNER_TEMP/supabase.env" && set +a
+          if [ -z "$API_URL" ] || [ -z "$PUBLISHABLE_KEY" ] || [ -z "$SECRET_KEY" ]; then
+            echo "::error::Clés de la base locale introuvables dans supabase status" && exit 1
+          fi
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "E2E_SUPABASE_SECRET_KEY=$SECRET_KEY"
+          } >> "$GITHUB_ENV"
       # WebKit = moteur de Safari : vérifié ici, il n'est pas installé dans l'environnement de Claude.
       # Navigateurs gardés en cache d'une exécution à l'autre (clé : versions installées).
       - name: Cache des navigateurs Playwright

@@ -56,13 +56,15 @@ Vercel (région Paris `cdg1`,
 npm run dev        # serveur local
 npm run check      # lint + types + tests unitaires : avant chaque commit, sortie montrée
 npm run build      # build de production
-npm run e2e        # Playwright 390 × 844 (iPhone 13) sur le build (Chromium ici ; WebKit seulement en CI)
+npm run e2e        # Playwright 390 × 844 (iPhone 13) sur le build (Chromium ici ; WebKit seulement en CI) ;
+                   # base locale requise : npx supabase start, puis .env.local (voir .env.example)
 npm run db:start   # base Supabase locale (Docker) ; dans la session de Claude, lancer `dockerd` d'abord
 npm run db:test    # tests pgTAP (supabase/tests/database/)
 npm run db:types   # régénérer src/types/database.ts après une migration
 ```
 
-Tests unitaires à côté du code (`*.test.ts`), tests e2e dans `tests/e2e/`. CI (`.github/workflows/ci.yml`) :
+Tests unitaires à côté du code (`*.test.ts`), tests e2e dans `tests/e2e/` (comptes de test créés sur la base locale
+par `global-setup.ts`, session du propriétaire ouverte une fois par `connexion.setup.ts`). CI (`.github/workflows/ci.yml`) :
 « Lint, types, tests, build », « Tests e2e (iPhone 13, Chromium + WebKit) » et « Base de données (migrations,
 tests pgTAP) » ; lire chaque tâche avant de
 dire « CI verte ». Installer avec **npm 11** (celui de Node 24) : npm 10 échoue sur les dépendances de Vitest
@@ -73,6 +75,10 @@ Base : schéma **`gatcha`** du projet Supabase de `mon-site-sdlc` (partagé avec
 (suivi dans `gatcha.schema_migrations`). Une migration appliquée ne se modifie jamais : on en ajoute une. Rien
 n'est écrit hors du schéma `gatcha`. Les prévisualisations Vercel partagent la base de production : le signaler
 dans toute PR qui touche la base.
+
+Connexion (US-03, ADR-03) : `src/proxy.ts` garde **toutes** les pages (sauf `/connexion`, `/bienvenue/…`) avec les
+règles pures de `src/lib/auth/acces.ts` ; un compte doit porter `gatcha` dans `app_metadata.sites`. Clients
+Supabase : `src/lib/supabase/` (schéma `gatcha`).
 
 ## Avancement
 
