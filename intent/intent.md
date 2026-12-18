@@ -1,8 +1,9 @@
 # Intention — Gatcha
 
 > Étape 1 du playbook : **quoi et pourquoi**, pas encore comment.
-> Version 1.1 — 17/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
-> 1.0 : questions ouvertes tranchées ; 1.1 : essai sur l'iPhone, `docs/essais/2026-12-17-iphone.md`)
+> Version 1.2 — 18/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
+> 1.0 : questions ouvertes tranchées ; 1.1 : essai sur l'iPhone, `docs/essais/2026-12-17-iphone.md` ;
+> 1.2 : collections préparées avec Claude et publiées par PR, plus de page d'administration)
 
 ## Problème
 
@@ -26,7 +27,7 @@ aussi un **fond d'écran de smartphone**.
 
 ## Utilisateurs
 
-- Le **propriétaire** (administrateur) : construit les collections avec Claude, tire aussi ses cartes.
+- Le **propriétaire** : prépare les collections avec Claude (dans la conversation), tire aussi ses cartes.
 - Des **amis invités** par lien : un compte chacun, leur propre historique. Pas d'inscription libre.
 - Appareil principal : **iPhone 12 mini / Safari**. Interface en **français**.
 
@@ -45,14 +46,14 @@ aussi un **fond d'écran de smartphone**.
 | 9 | Argent | **Aucun achat** : pas de monnaie, pas de paiement (proposé par Claude, confirmé au merge de #2) |
 | 10 | Stack | **Même stack** que les autres projets : Next.js, Tailwind, Supabase, Vercel (proposé par Claude, confirmé au merge de #2) |
 | 11 | Nom | **Gatcha** ; dépôt GitHub `gatcha` |
-| 12 | Fabrication des collections | **Page d'administration** sur le site, réservée au propriétaire : nouvelle collection, envoi des images, aperçu de la carte et du fond d'écran, publication |
-| 13 | Cadre type | **Même cadre pour toutes les collections**, avec une **couleur d'accent propre à chaque collection** (choisie sur la page d'administration) ; éléments et dessin : maquettes |
+| 12 | Fabrication des collections | ~~Page d'administration~~ (17/12) → **avec Claude, une PR par collection** (18/12) : le propriétaire envoie les illustrations, le logo et ses idées dans la conversation ; Claude prépare les fichiers de la collection (images, titres, couleur, cadrage) dans le dépôt et montre une planche ; le propriétaire voit la collection dans le vrai site sur le **lien de prévisualisation Vercel** ; **son merge la publie**. Aucune page d'administration sur le site |
+| 13 | Cadre type | **Même cadre pour toutes les collections**, avec une **couleur d'accent propre à chaque collection** (choisie avec Claude) ; éléments et dessin : maquettes |
 | 14 | Taille d'une collection | **Libre** : le propriétaire choisit le nombre de cartes à chaque collection |
 | 15 | Heure du tirage | **À minuit, heure de Paris** : une carte par jour du calendrier, même règle pour tous |
 | 16 | Jour manqué | **Perdu** : les tirages ne s'accumulent pas |
 | 17 | Annonce | **Étiquette « Nouveau »** : une collection récente apparaît en tête à la prochaine visite ; notifications plus tard, peut-être |
 | 18 | Supabase | **Schéma `gatcha` dans le projet de `mon-site-sdlc`**, comme `sega-db` (offre gratuite : 2 projets actifs) |
-| 19 | Format du fond d'écran (essai) | **Illustration recadrée** pour remplir l'écran (pas de bandes floues) ; la **zone gardée se choisit pour chaque carte** sur la page d'administration |
+| 19 | Format du fond d'écran (essai) | **Illustration recadrée** pour remplir l'écran (pas de bandes floues) ; la **zone gardée se choisit pour chaque carte**, avec Claude, et se vérifie sur la planche et la prévisualisation |
 | 20 | Brillance du cadre (essai) | **Métal** : dégradé de la couleur de la collection, bords éclairés, liseré doré ; ni reflet animé, ni holo |
 | 21 | Logo (essai) | Chaque collection a son **logo** (PNG à fond transparent), **centré en haut de la carte** ; jamais sur le fond d'écran |
 
