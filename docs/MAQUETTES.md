@@ -1,9 +1,11 @@
 # Maquettes — Gatcha
 
-> Étape 2 du playbook : les écrans principaux sur la largeur iPhone 12 mini (375 × 812), avant le développement.
+> Étape 2 du playbook : les écrans principaux sur la largeur d'un iPhone, avant le développement. Dessinées en
+> 375 × 812 (iPhone 12 mini) ; l'appareil principal est devenu l'**iPhone 13** (390 × 844, SPEC v1.1) : les mises en
+> page restent valables, 15 px plus larges (colonnes et grilles fluides).
 > Source : `docs/SPEC.md` v1.0, `docs/DESIGN.md` v1.0, cadre de `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.0 — 18/12/2026 — statut : **validée** (merge de #16)
+> Version 1.1 — 18/12/2026 — statut : **validée** (1.0 : merge de #16 ; 1.1 : iPhone 13)
 
 Images dans `docs/maquettes/` (WebP, 750 × 1624). Thème **sombre** montré partout, **clair** sur l'accueil (US-11).
 Les collections *L'Attaque du dragon* et *Cowboy Bebop, le film* sont des **exemples** (dos de carte seulement :

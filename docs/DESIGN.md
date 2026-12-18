@@ -1,12 +1,13 @@
 # Conception — Gatcha
 
-> Étape 2 du playbook : **comment** construire ce que décrit `docs/SPEC.md` v1.0.
-> Source : `intent/intent.md` v1.2, `docs/SPEC.md` v1.0, `docs/essais/2026-12-17-iphone.md`.
+> Étape 2 du playbook : **comment** construire ce que décrit `docs/SPEC.md` v1.1.
+> Source : `intent/intent.md` v1.3, `docs/SPEC.md` v1.1, `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.0 — 18/12/2026 — statut : **validée** au merge de cette version
+> Version 1.1 — 18/12/2026 — statut : **validée** au merge de cette version
 >
 > | Version | Date | Changements |
 > |---|---|---|
+> | 1.1 | 18/12/2026 | Tests e2e sur l'iPhone 13 (390 × 844) ; le fond d'écran 1179 × 2556 reste (même proportion 19,5:9, plus grand que l'écran du 13 : 1170 × 2532) |
 > | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : images publiques à noms introuvables (ADR-02), propriétaire seul d'abord puis les amis (§9) |
 > | 0.1 | 18/12/2026 | Première version : ADR-01 à 07, données, pages, tests, plan |
 
@@ -36,7 +37,7 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
 | Base, comptes | Supabase : schéma Postgres **`gatcha`** dans le projet de `mon-site-sdlc` (décision 18), RLS partout |
 | Images | `sharp` (script de préparation des collections, jamais à l'exécution) |
 | Hébergement | Vercel, région Paris `cdg1` ; prévisualisation à chaque PR |
-| Tests | Vitest (unitaires), pgTAP (base), Playwright 375 × 812 (WebKit en CI) |
+| Tests | Vitest (unitaires), pgTAP (base), Playwright 390 × 844, iPhone 13 (WebKit en CI) |
 | CI | GitHub Actions : lint, types, tests, build, e2e, pgTAP, contrôle des collections |
 
 ## 3. Décisions d'architecture (ADR)
@@ -156,7 +157,7 @@ Toutes les pages sauf `/connexion` et `/bienvenue` exigent une session et l'acc�
 |---|---|
 | Vitest | Jour de Paris et prochain minuit (changements d'heure), lecture et contrôle de `collection.json`, noms d'empreinte, progression, ordre de l'accueil, règle « Nouveau » |
 | pgTAP | `tirer()` : une par jour, jamais de doublon, collection complète, carte non publiée refusée, non-membre refusé ; RLS de chaque table ; jeton sans `gatcha` refusé |
-| Playwright (WebKit, 375 × 812) | Connexion, invitation, tirage, mes cartes, fond d'écran ; base locale jetable en CI |
+| Playwright (WebKit, iPhone 13, 390 × 844) | Connexion, invitation, tirage, mes cartes, fond d'écran ; base locale jetable en CI |
 | CI collections | Chaque carte : titre, source ≥ 1 000 px de large, fichiers présents aux bonnes dimensions, numéros uniques, logo transparent |
 
 ## 8. Risques

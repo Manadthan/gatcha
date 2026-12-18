@@ -13,7 +13,7 @@ Projet d'apprentissage du cycle de développement avec Claude : voir [`PLAYBOOK.
 | [`intent/intent.md`](intent/intent.md) | Pourquoi ce site, décisions de départ |
 | [`docs/SPEC.md`](docs/SPEC.md) | User stories et critères d'acceptation |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Stack, décisions techniques (ADR), données, tests, plan |
-| [`docs/MAQUETTES.md`](docs/MAQUETTES.md) | Maquettes des écrans (iPhone 12 mini) |
+| [`docs/MAQUETTES.md`](docs/MAQUETTES.md) | Maquettes des écrans (iPhone) |
 | [`CLAUDE.md`](CLAUDE.md) | Règles de travail, lu par Claude à chaque session |
 
 
@@ -26,7 +26,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm run check   # lint + types + tests unitaires (Vitest)
 npm run build   # build de production
-npm run e2e     # tests Playwright sur un iPhone 12 mini simulé
+npm run e2e     # tests Playwright sur un iPhone 13 simulé
 ```
 
 Aucune variable d'environnement à l'étape 1 (voir `.env.example`).

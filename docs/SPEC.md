@@ -1,12 +1,13 @@
 # Spécifications — Gatcha
 
 > Étape 2 du playbook : **quoi construire**, pas comment (les choix techniques iront dans `docs/DESIGN.md`).
-> Source : `intent/intent.md` v1.2 et `docs/essais/2026-12-17-iphone.md`.
+> Source : `intent/intent.md` v1.3 et `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.0 — 18/12/2026 — statut : **validée** au merge de cette version
+> Version 1.1 — 18/12/2026 — statut : **validée** au merge de cette version
 >
 > | Version | Date | Changements |
 > |---|---|---|
+> | 1.1 | 18/12/2026 | Appareil principal : iPhone 13 (390 × 844) au lieu de l'iPhone 12 mini (375 × 812) |
 > | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : écran « Amis » (US-01), cartes manquantes en dos de carte (US-07) ; les 5 propositions de la §7 deviennent des décisions |
 > | 0.1 | 18/12/2026 | Première version : US-01 à US-12 |
 
@@ -25,7 +26,7 @@ par une PR : le site n'a pas de page d'administration des collections.
 | Amis | Un compte chacun, **sur invitation** ; tirent, consultent leur historique, enregistrent des fonds d'écran |
 | Propriétaire | Un ami comme les autres, qui invite en plus (US-01) et publie les collections avec Claude (US-10) |
 | Visiteurs sans compte | Ne voient que la page de connexion et la page « Bienvenue » d'une invitation |
-| Appareil principal | iPhone 12 mini (375 × 812), Safari iOS ; ordinateur utilisable (colonne centrée) |
+| Appareil principal | iPhone 13 (390 × 844), Safari iOS ; ordinateur utilisable (colonne centrée) |
 | Langue | Interface en français ; titres des cartes en français, noms des œuvres tels qu'on les connaît |
 
 ## 3. Vocabulaire
@@ -168,14 +169,14 @@ Priorités : **M** = indispensable (v1), **S** = souhaitable, **C** = bonus.
 
 | Sujet | Exigence |
 |---|---|
-| Mobile | Tout s'utilise à une main sur 375 px ; zones tactiles ≥ 44 px ; ordinateur : colonne centrée |
+| Mobile | Tout s'utilise à une main sur 390 px ; zones tactiles ≥ 44 px ; ordinateur : colonne centrée |
 | Rapidité | Accueil affiché en moins de 2 s en 4G ; cartes de la grille en vignettes légères, fond d'écran en grand seulement quand on l'ouvre |
 | Tirage | Décidé et enregistré **côté serveur** ; une carte par ami et par jour de tirage, et jamais deux fois la même carte, garantis par la base |
 | Confidentialité | Site **privé** : aucune page visible sans compte (sauf connexion et « Bienvenue »), aucun référencement (`noindex`, `robots.txt`) ; chaque ami ne voit que ses tirages |
 | Comptes partagés | Le projet Supabase est celui de `mon-site-sdlc` (décision 18) : les comptes des amis ne doivent rien pouvoir faire sur `mon-site-sdlc` ni `sega-db` |
 | Droits | Mention « Projet de fan, non affilié aux ayants droit des œuvres » en pied de page |
 | Accessibilité | Contrastes suffisants, texte alternatif (titre de la carte), animations coupées avec « Réduire les animations » |
-| Tests | Tirage testé aux limites (minuit à Paris, changement d'heure, collection complète, deux tirages simultanés) ; parcours e2e en 375 × 812 sur WebKit |
+| Tests | Tirage testé aux limites (minuit à Paris, changement d'heure, collection complète, deux tirages simultanés) ; parcours e2e en 390 × 844 sur WebKit |
 
 ## 6. Hors périmètre (v1)
 

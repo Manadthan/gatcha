@@ -12,7 +12,7 @@ cartes partagent un **cadre type** ; un clic sur une carte ouvre l'**illustratio
 
 **Projet d'apprentissage** du SDLC avec Claude : explique brièvement *pourquoi* tu fais chaque choix et fais
 valider les décisions importantes (questions à choix). Le propriétaire travaille surtout depuis l'app Claude sur
-**iPhone 12 mini** (375 × 812, Safari iOS) : réponses courtes, pas de commandes à taper sur son ordinateur.
+**iPhone 13** (390 × 844, Safari iOS) : réponses courtes, pas de commandes à taper sur son ordinateur.
 Interface en **français**.
 
 ## Méthode
@@ -24,10 +24,10 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | Fichier | Contenu | Statut |
 |---|---|---|
 | `PLAYBOOK.md` | Méthode SDLC appliquée au projet | v1.0 à valider |
-| `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
-| `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.0 validée |
-| `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v1.0 validée |
-| `docs/MAQUETTES.md` | 10 écrans iPhone (`docs/maquettes/`) et choix de mise en page | v1.0 validée |
+| `intent/intent.md` | Problème, résultat attendu, décisions | v1.3 validée |
+| `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.1 validée |
+| `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v1.1 validée |
+| `docs/MAQUETTES.md` | 10 écrans iPhone (`docs/maquettes/`) et choix de mise en page | v1.1 validée |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 | `docs/avancement/` | Plan et avancement de l'étape en cours (un fichier par étape) | à jour |
 
@@ -56,11 +56,11 @@ Vercel (région Paris `cdg1`,
 npm run dev        # serveur local
 npm run check      # lint + types + tests unitaires : avant chaque commit, sortie montrée
 npm run build      # build de production
-npm run e2e        # Playwright 375 × 812 sur le build (Chromium ici ; WebKit seulement en CI)
+npm run e2e        # Playwright 390 × 844 (iPhone 13) sur le build (Chromium ici ; WebKit seulement en CI)
 ```
 
 Tests unitaires à côté du code (`*.test.ts`), tests e2e dans `tests/e2e/`. CI (`.github/workflows/ci.yml`) :
-« Lint, types, tests, build » et « Tests e2e (iPhone 12 mini, Chromium + WebKit) » ; lire chaque tâche avant de
+« Lint, types, tests, build » et « Tests e2e (iPhone 13, Chromium + WebKit) » ; lire chaque tâche avant de
 dire « CI verte ». Installer avec **npm 11** (celui de Node 24) : npm 10 échoue sur les dépendances de Vitest
 (« Cannot read properties of null (reading 'edgesOut') », 18/12).
 

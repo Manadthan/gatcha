@@ -1,9 +1,10 @@
 # Intention — Gatcha
 
 > Étape 1 du playbook : **quoi et pourquoi**, pas encore comment.
-> Version 1.2 — 18/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
+> Version 1.3 — 18/12/2026 — statut : **validée** au merge de cette version (0.2 : nom, page d'administration ;
 > 1.0 : questions ouvertes tranchées ; 1.1 : essai sur l'iPhone, `docs/essais/2026-12-17-iphone.md` ;
-> 1.2 : collections préparées avec Claude et publiées par PR, plus de page d'administration)
+> 1.2 : collections préparées avec Claude et publiées par PR, plus de page d'administration ;
+> 1.3 : appareil principal iPhone 13 au lieu de l'iPhone 12 mini)
 
 ## Problème
 
@@ -29,7 +30,7 @@ aussi un **fond d'écran de smartphone**.
 
 - Le **propriétaire** : prépare les collections avec Claude (dans la conversation), tire aussi ses cartes.
 - Des **amis invités** par lien : un compte chacun, leur propre historique. Pas d'inscription libre.
-- Appareil principal : **iPhone 12 mini / Safari**. Interface en **français**.
+- Appareil principal : **iPhone 13 / Safari** (iPhone 12 mini jusqu'au 18/12). Interface en **français**.
 
 ## Décisions prises (17/12/2026)
 
