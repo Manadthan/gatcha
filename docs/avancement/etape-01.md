@@ -78,5 +78,5 @@ Les autres réglages (schéma exposé `gatcha` dans Supabase, secrets GitHub, va
 - Plan validé par le merge de #18 (18/12), essai du partage compris.
 - [x] #19 — socle Next.js : PR #22 (préréglage Next.js imposé dans `vercel.json` : projet Vercel créé avant le code)
 - [x] #20 — tests et CI : PR #23 (lockfile fait avec npm 11 : npm 10 plante sur les dépendances de Vitest)
-- [ ] #24 — cible iPhone 13 au lieu de l'iPhone 12 mini (demande du 18/12)
-- [ ] #21 — essai du partage natif
+- [x] #24 — cible iPhone 13 au lieu de l'iPhone 12 mini (demande du 18/12) : PR #25
+- [x] #21 — essai du partage natif : PR #26 ; **ça marche** dans Safari sur l'iPhone 13 (`docs/essais/2026-12-18-partage-iphone.md`)
