@@ -68,6 +68,8 @@ collections/minish-cap/
 | `tests/e2e/apercu.spec.ts` | Un compte sans le rôle propriétaire reçoit une 404 ; pour **chaque collection du manifeste**, toutes ses cartes et ses fonds d'écran s'affichent. Le test ne nomme aucune collection : il couvrira Minish Cap sans être modifié |
 
 ### 5. `feat(US-10): collection Zelda: The Minish Cap` (la PR qui ne contient qu'elle)
+- **4 cartes** au départ : les illustrations de l'essai du 17/12 (ton choix du 18/12) ; d'autres pourront s'ajouter
+  plus tard par une PR (US-10).
 - **Avant la PR**, dans la conversation : je te propose le nom, la couleur (vert `#2f8a3c` de l'essai), les titres et
   le cadrage de chaque carte, et je t'envoie la **planche** (cartes + fonds d'écran). Tu valides ou tu corriges.
 - Contenu : `collections/minish-cap/`, les images de `public/c/` et le manifeste. Rien d'autre.
