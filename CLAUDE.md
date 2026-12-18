@@ -27,8 +27,8 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
 | `docs/SPEC.md` | User stories US-01 à US-12 + critères d'acceptation (= définition de « terminé ») | v1.0 validée |
 | `docs/DESIGN.md` | Stack, ADR-01 à 07, modèle de données, pages, sécurité, tests, risques, plan par étapes | v1.0 validée |
-| `docs/avancement/` | Plan et avancement de l'étape en cours (un fichier par étape) | à jour |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
+| `docs/avancement/` | Plan et avancement de l'étape en cours (un fichier par étape) | à jour |
 
 ## Règles de travail
 
