@@ -1,4 +1,54 @@
 {
   "version": 1,
-  "collections": []
+  "collections": [
+    {
+      "slug": "minish-cap",
+      "nom": "The Minish Cap",
+      "oeuvre": "The Legend of Zelda: The Minish Cap (2004)",
+      "accent": "#2f8a3c",
+      "logo": "/c/15934ee88240f43e.webp",
+      "cartes": [
+        {
+          "id": "minish-cap-01",
+          "numero": 1,
+          "titre": "Le cube de glace",
+          "carte": {
+            "petite": "/c/f7d93e5311723e61-360.webp",
+            "grande": "/c/f7d93e5311723e61-1080.webp"
+          },
+          "fond": "/c/600954c1cb3ecfae.jpg"
+        },
+        {
+          "id": "minish-cap-02",
+          "numero": 2,
+          "titre": "Au-dessus de la lave",
+          "carte": {
+            "petite": "/c/3321f005bb85de97-360.webp",
+            "grande": "/c/3321f005bb85de97-1080.webp"
+          },
+          "fond": "/c/63009ae737ba9e40.jpg"
+        },
+        {
+          "id": "minish-cap-03",
+          "numero": 3,
+          "titre": "Face au chevalier",
+          "carte": {
+            "petite": "/c/18ccbcdb3288d8cd-360.webp",
+            "grande": "/c/18ccbcdb3288d8cd-1080.webp"
+          },
+          "fond": "/c/40060c8d8a2f5778.jpg"
+        },
+        {
+          "id": "minish-cap-04",
+          "numero": 4,
+          "titre": "Chez les Minish",
+          "carte": {
+            "petite": "/c/4efb34524a249d58-360.webp",
+            "grande": "/c/4efb34524a249d58-1080.webp"
+          },
+          "fond": "/c/93062124e38a9bbe.jpg"
+        }
+      ]
+    }
+  ]
 }

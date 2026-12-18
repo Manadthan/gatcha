@@ -1,0 +1,27 @@
+{
+  "nom": "The Minish Cap",
+  "oeuvre": "The Legend of Zelda: The Minish Cap (2004)",
+  "accent": "#2f8a3c",
+  "cartes": [
+    {
+      "numero": 1,
+      "titre": "Le cube de glace"
+    },
+    {
+      "numero": 2,
+      "titre": "Au-dessus de la lave"
+    },
+    {
+      "numero": 3,
+      "titre": "Face au chevalier",
+      "cadrage": {
+        "x": 62,
+        "y": 50
+      }
+    },
+    {
+      "numero": 4,
+      "titre": "Chez les Minish"
+    }
+  ]
+}
