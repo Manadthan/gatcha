@@ -3,7 +3,12 @@
 > Étape 2 du playbook : **quoi construire**, pas comment (les choix techniques iront dans `docs/DESIGN.md`).
 > Source : `intent/intent.md` v1.2 et `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 0.1 — 18/12/2026 — statut : **à valider** (questions ouvertes en §8)
+> Version 1.0 — 18/12/2026 — statut : **validée** au merge de cette version
+>
+> | Version | Date | Changements |
+> |---|---|---|
+> | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : écran « Amis » (US-01), cartes manquantes en dos de carte (US-07) ; les 5 propositions de la §7 deviennent des décisions |
+> | 0.1 | 18/12/2026 | Première version : US-01 à US-12 |
 
 ## 1. Contexte et objectif
 
@@ -106,7 +111,7 @@ Priorités : **M** = indispensable (v1), **S** = souhaitable, **C** = bonus.
 - [ ] Page « Mes cartes » **par collection** : logo, progression (« 3 / 24 ») et grille des cartes dans l'ordre de
       leur numéro (3 par ligne sur iPhone).
 - [ ] Les cartes **pas encore obtenues** apparaissent en **dos de carte** avec leur numéro, pour voir ce qui manque
-      (question Q2) ; on ne peut pas les ouvrir.
+      (décision 7) ; on ne peut pas les ouvrir.
 - [ ] Un second affichage **« Par date »** liste mes cartes de la plus récente à la plus ancienne, avec la date
       du tirage.
 - [ ] Je ne vois que **mes** tirages, même en appelant directement le serveur.
@@ -180,22 +185,21 @@ Priorités : **M** = indispensable (v1), **S** = souhaitable, **C** = bonus.
 - Notifications ; voir les cartes des autres amis ; classement.
 - Application native.
 
-## 7. Décisions prises dans cette spec (à valider)
+## 7. Décisions (validées le 18/12/2026)
 
-| # | Question | Proposition |
+| # | Question | Décision |
 |---|---|---|
 | 1 | Étiquette « Nouveau » | Tant que l'ami n'a rien tiré dans la collection, et au plus 30 jours après la publication |
 | 2 | Ordre de l'accueil | « Nouveau » d'abord, puis par date de publication (plus récentes d'abord), complètes à la fin |
 | 3 | Mot de passe oublié | Pas d'e-mail envoyé : le propriétaire donne un lien de changement (US-01) |
 | 4 | Toucher une carte | Ouvre la carte en grand (US-08), puis « Fond d'écran » ; pendant le tirage, « Voir en fond d'écran » y va directement |
 | 5 | Cartes ajoutées plus tard | Possible ; la collection redevient tirable pour ceux qui l'avaient finie |
+| 6 | Invitations | **Écran « Amis »** sur le site, réservé au propriétaire (US-01) : inviter sans passer par Claude |
+| 7 | Cartes manquantes | Montrées en **dos de carte avec leur numéro** dans « Mes cartes » (US-07), sans dévoiler l'illustration |
 
 ## 8. Questions ouvertes
 
-1. **Invitations** : un petit écran « Amis » sur le site, réservé au propriétaire (US-01, proposé : inviter sans
-   ouvrir de session Claude), ou des invitations préparées avec Claude, comme les collections ?
-2. **Cartes manquantes** dans l'historique : montrées en dos de carte avec leur numéro (proposé : on voit ce qui
-   manque), ou cachées ?
+Aucune : tranchées le 18/12/2026 (décisions 6 et 7).
 
 ## 9. Prochaine étape
 
