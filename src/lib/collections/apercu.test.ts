@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  carteDuFond,
+  carteParNumero,
   libellePublication,
   type CollectionDuManifeste,
 } from "./apercu";
@@ -32,14 +32,14 @@ describe("libellePublication", () => {
   });
 });
 
-describe("carteDuFond", () => {
+describe("carteParNumero", () => {
   it("trouve la carte par son numéro", () => {
-    expect(carteDuFond(collection, "2")?.id).toBe("minish-cap-02");
+    expect(carteParNumero(collection, "2")?.id).toBe("minish-cap-02");
   });
 
   it("rien pour un numéro absent, inconnu ou mal formé", () => {
     for (const fond of [undefined, "", "9", "2a", "-1", ["2"]]) {
-      expect(carteDuFond(collection, fond)).toBeNull();
+      expect(carteParNumero(collection, fond)).toBeNull();
     }
   });
 });

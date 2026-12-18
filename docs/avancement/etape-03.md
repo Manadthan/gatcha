@@ -70,7 +70,7 @@ collections/minish-cap/
 |---|---|
 | `src/components/Carte.tsx` + `globals.css` | Recto du **cadre type** (ADR-07, valeurs de la maquette) : illustration, logo centré en haut, titre, « N° 3 / 4 », « GATCHA » doré |
 | `src/lib/collections/catalogue.ts` | Collections du dépôt (manifeste) + date de publication lue en base ; `server-only` |
-| `src/app/apercu/page.tsx`, `src/app/apercu/[collection]/page.tsx` | **Toi seul** (`est_proprietaire()`, sinon 404) : liste des collections du dépôt (« Publiée le … » ou « Pas encore publiée ») ; toutes les cartes en grille (3 par ligne) ; toucher une carte ouvre son fond d'écran plein écran. Aucun tirage |
+| `src/app/apercu/page.tsx`, `src/app/apercu/[collection]/page.tsx` | **Toi seul** (`est_proprietaire()`, sinon 404) : liste des collections du dépôt (« Publiée le … » ou « Pas encore publiée ») ; toutes les cartes en grille (3 par ligne) ; toucher une carte l'affiche en grand, toucher la carte en grand ouvre son fond d'écran plein écran (demande du 18/12, #49). Aucun tirage |
 | `tests/e2e/apercu.spec.ts` | Un compte sans le rôle propriétaire reçoit une 404 ; pour **chaque collection du manifeste**, toutes ses cartes et ses fonds d'écran s'affichent. Le test ne nomme aucune collection : il couvrira Minish Cap sans être modifié |
 
 ### 5. `feat(US-10): collection Zelda: The Minish Cap` (la PR qui ne contient qu'elle)

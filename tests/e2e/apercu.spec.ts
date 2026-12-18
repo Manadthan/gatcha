@@ -41,14 +41,14 @@ test.describe("Aperçu (US-10), propriétaire", () => {
   });
 
   for (const c of collections) {
-    test(`${c.slug} : toutes les cartes et tous les fonds d'écran`, async ({
+    test(`${c.slug} : toutes les cartes, en grand et en fond d'écran`, async ({
       page,
     }) => {
       await page.goto(`/apercu/${c.slug}`);
       await expect(page.getByRole("heading", { name: c.nom })).toBeVisible();
       for (const carte of c.cartes) {
         const lien = page.getByRole("link", {
-          name: `Fond d'écran : ${carte.titre}`,
+          name: `Carte en grand : ${carte.titre}`,
           exact: true,
         });
         const image = lien.getByRole("img", { name: carte.titre, exact: true });
@@ -57,7 +57,21 @@ test.describe("Aperçu (US-10), propriétaire", () => {
         await expect(lien).toContainText(
           `N° ${carte.numero} / ${c.cartes.length}`,
         );
+        // Toucher la carte : en grand ; toucher la carte en grand : son fond d'écran.
         await lien.click();
+        const enGrand = page.getByRole("dialog", {
+          name: `Carte : ${carte.titre}`,
+        });
+        await imageChargee(
+          enGrand.getByRole("img", { name: carte.titre, exact: true }),
+        );
+        await enGrand
+          .getByRole("link", {
+            name: `Fond d'écran : ${carte.titre}`,
+            exact: true,
+          })
+          .click();
+        await expect(enGrand).toBeHidden();
         const fond = page.getByRole("dialog", {
           name: `Fond d'écran : ${carte.titre}`,
         });
