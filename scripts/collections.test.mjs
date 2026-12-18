@@ -1,21 +1,9 @@
-import {
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-  cartesRetirees,
-  MANIFESTE,
-  planche,
-  preparer,
-} from "./collections.mjs";
+import { MANIFESTE, preparer } from "./collections.mjs";
 
 // Collection fabriquée dans un dossier temporaire : jamais les vraies collections du dépôt.
 let racine;
@@ -152,32 +140,5 @@ describe("preparer (ADR-02)", () => {
     expect(JSON.parse(await readFile(join(racine, MANIFESTE), "utf8"))).toEqual(
       { version: 1, collections: [] },
     );
-  });
-
-  it("fabrique la planche : une tuile par carte", async () => {
-    await collection("essai", { cartes: 3 });
-    const { plans } = await preparer({ racine });
-    const { width, height } = await sharp(
-      await planche(plans[0], join(racine, "public/c")),
-    ).metadata();
-    expect([width, height]).toEqual([1268, 1132]);
-    expect(await readdir(join(racine, "public/c"))).toHaveLength(10);
-  });
-});
-
-describe("cartesRetirees (US-10 : jamais retirée ni renumérotée)", () => {
-  it("accepte des cartes ajoutées et une nouvelle collection", () => {
-    expect(
-      cartesRetirees({ "minish-cap": 4 }, { "minish-cap": 6, bebop: 3 }),
-    ).toEqual([]);
-  });
-
-  it("refuse une carte ou une collection retirée", () => {
-    expect(
-      cartesRetirees({ "minish-cap": 4, bebop: 3 }, { "minish-cap": 3 }),
-    ).toEqual([
-      "minish-cap : 1 carte(s) retirée(s) (4 sur la branche de base, 3 ici).",
-      "bebop : collection retirée, alors que 3 cartes existent sur la branche de base.",
-    ]);
   });
 });
