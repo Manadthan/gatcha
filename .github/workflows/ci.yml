@@ -31,7 +31,7 @@ jobs:
       - run: npm run build
 
   e2e:
-    name: Tests e2e (iPhone 12 mini, Chromium + WebKit)
+    name: Tests e2e (iPhone 13, Chromium + WebKit)
     runs-on: ubuntu-latest
     # 35 min : l'installation des navigateurs peut bloquer sur un miroir Ubuntu lent (vu dans nintendo-db), elle a
     # alors droit à un second essai (ci-dessous).

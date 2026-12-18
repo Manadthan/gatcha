@@ -17,7 +17,7 @@ test.describe("Page d'attente (étape 1)", () => {
     const largeur = await page.evaluate(
       () => document.documentElement.scrollWidth,
     );
-    expect(largeur).toBeLessThanOrEqual(375);
+    expect(largeur).toBeLessThanOrEqual(390);
   });
 
   test("n'est pas référencée : noindex et robots.txt fermé", async ({

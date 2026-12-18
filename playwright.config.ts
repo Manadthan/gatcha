@@ -2,10 +2,11 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 
-// iPhone 12 mini (CLAUDE.md) : écran 375 × 812, tactile, agent Safari iOS.
-const iphone12Mini = {
-  ...devices["iPhone 12 Mini"],
-  viewport: { width: 375, height: 812 },
+// iPhone 13 (CLAUDE.md, SPEC v1.1) : écran entier 390 × 844 (Safari plein écran depuis l'icône, US-12), tactile,
+// agent Safari iOS.
+const iphone13 = {
+  ...devices["iPhone 13"],
+  viewport: { width: 390, height: 844 },
 };
 
 export default defineConfig({
@@ -20,16 +21,16 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "iphone-12-mini",
-      use: { ...iphone12Mini, browserName: "chromium" },
+      name: "iphone-13",
+      use: { ...iphone13, browserName: "chromium" },
     },
     // WebKit = moteur de Safari, le navigateur de l'iPhone. Lancé seulement en CI : il n'est pas installé dans
     // l'environnement de Claude.
     ...(process.env.CI
       ? [
           {
-            name: "iphone-12-mini-webkit",
-            use: { ...iphone12Mini, browserName: "webkit" as const },
+            name: "iphone-13-webkit",
+            use: { ...iphone13, browserName: "webkit" as const },
           },
         ]
       : []),

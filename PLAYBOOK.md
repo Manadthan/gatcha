@@ -46,7 +46,7 @@
 ### Étape 4 — Tester
 - Claude a une **boucle de vérification** : lint + types + tests + build, en une commande qui échoue
   clairement. Il corrige jusqu'au vert et **montre la sortie**.
-- Objectifs mesurables : tests verts, écran conforme à la maquette (capture 375 px), statut HTTP attendu.
+- Objectifs mesurables : tests verts, écran conforme à la maquette (capture 390 px), statut HTTP attendu.
 - **Bug = test d'abord** : écrire le test qui échoue, le faire valider, puis corriger **sans toucher au test**.
 - Le **tirage** (une carte par jour, jamais de doublon) est testé par des tests unitaires et des tests de la
   base, y compris aux limites : changement de jour, collection complète, deux tirages simultanés.
@@ -105,7 +105,7 @@
 - [ ] `docs/DESIGN.md` (ADR, données, sécurité, tests) + maquettes validées
 - [ ] `CLAUDE.md` court avec les commandes de vérification
 - [ ] Protection de `main`, modèle de PR, modèle d'issue
-- [ ] CI : lint, types, tests unitaires, build, e2e (WebKit, 375 × 812), tests de la base
+- [ ] CI : lint, types, tests unitaires, build, e2e (WebKit, 390 × 844), tests de la base
 - [ ] Plan validé avant chaque étape de développement
 - [ ] Hooks / skills quand une règle se répète
 - [ ] Lien de prévisualisation dans chaque PR

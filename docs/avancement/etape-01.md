@@ -29,8 +29,8 @@ Aucune base de données à cette étape (étape 2).
 | Fichier | Rôle |
 |---|---|
 | `vitest.config.mts`, `src/app/robots.test.ts` | 1er test unitaire : `robots.txt` interdit tout |
-| `playwright.config.ts`, `tests/e2e/accueil.spec.ts` | iPhone 12 mini 375 × 812 ; Chromium ici, **WebKit en CI** ; la page d'attente s'affiche, `noindex` présent, aucun défilement horizontal |
-| `.github/workflows/ci.yml` | Deux tâches : « Lint, types, tests, build » et « Tests e2e (iPhone 12 mini, Chromium + WebKit) », avec les parades de nintendo-db (cache des navigateurs, second essai d'installation) |
+| `playwright.config.ts`, `tests/e2e/accueil.spec.ts` | iPhone 13 390 × 844 (iPhone 12 mini 375 × 812 jusqu'à #24) ; Chromium ici, **WebKit en CI** ; la page d'attente s'affiche, `noindex` présent, aucun défilement horizontal |
+| `.github/workflows/ci.yml` | Deux tâches : « Lint, types, tests, build » et « Tests e2e (iPhone 13, Chromium + WebKit) », avec les parades de nintendo-db (cache des navigateurs, second essai d'installation) |
 
 ### 3. `feat: essai du partage natif (ADR-06)` (≈ 150 lignes, provisoire) — **proposé en plus de DESIGN §9**
 | Fichier | Rôle |
@@ -77,5 +77,6 @@ Les autres réglages (schéma exposé `gatcha` dans Supabase, secrets GitHub, va
 
 - Plan validé par le merge de #18 (18/12), essai du partage compris.
 - [x] #19 — socle Next.js : PR #22 (préréglage Next.js imposé dans `vercel.json` : projet Vercel créé avant le code)
-- [ ] #20 — tests et CI
+- [x] #20 — tests et CI : PR #23 (lockfile fait avec npm 11 : npm 10 plante sur les dépendances de Vitest)
+- [ ] #24 — cible iPhone 13 au lieu de l'iPhone 12 mini (demande du 18/12)
 - [ ] #21 — essai du partage natif
