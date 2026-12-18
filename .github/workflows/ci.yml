@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Un nouveau push sur la même PR annule la vérification précédente, devenue inutile.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# ⚠️ Si main est protégée un jour, ces noms de jobs (« name: ») seront ceux exigés par la règle : ne pas les
+# renommer sans mettre la règle à jour (GitHub → Settings → Branches).
+jobs:
+  verifications:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  e2e:
+    name: Tests e2e (iPhone 12 mini, Chromium + WebKit)
+    runs-on: ubuntu-latest
+    # 35 min : l'installation des navigateurs peut bloquer sur un miroir Ubuntu lent (vu dans nintendo-db), elle a
+    # alors droit à un second essai (ci-dessous).
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # WebKit = moteur de Safari : vérifié ici, il n'est pas installé dans l'environnement de Claude.
+      # Navigateurs gardés en cache d'une exécution à l'autre (clé : versions installées).
+      - name: Cache des navigateurs Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # Paquets Ubuntu des navigateurs (WebKit en demande ≈ 150) gardés en cache : le miroir Ubuntu peut être très
+      # lent (vu dans nintendo-db, jusqu'à 100 s pour un paquet), le téléchargement n'a lieu qu'une fois.
+      - name: Cache des paquets Ubuntu des navigateurs
+        id: cache-apt
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/apt-archives
+          key: apt-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Paquets en cache remis à apt
+        if: steps.cache-apt.outputs.cache-hit == 'true'
+        run: sudo cp ~/apt-archives/*.deb /var/cache/apt/archives/
+      # 10 min au plus, puis un second essai (souvent sur un autre miroir).
+      - name: Navigateurs et dépendances (1er essai)
+        id: navigateurs
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npx playwright install --with-deps chromium webkit
+      # Le 1er essai arrêté laisse apt-get tourner et garder son verrou (« Could not get lock ») : on l'arrête et on
+      # répare dpkg avant de relancer.
+      - name: Navigateurs et dépendances (2e essai)
+        if: steps.navigateurs.outcome != 'success'
+        timeout-minutes: 12
+        run: |
+          sudo pkill -9 -x apt-get || true
+          sudo pkill -9 -x dpkg || true
+          sudo rm -f /var/lib/dpkg/lock /var/lib/dpkg/lock-frontend /var/cache/apt/archives/lock /var/lib/apt/lists/lock
+          sudo dpkg --configure -a || true
+          npx playwright install --with-deps chromium webkit
+      - name: Paquets Ubuntu mis en cache
+        if: steps.cache-apt.outputs.cache-hit != 'true'
+        run: mkdir -p ~/apt-archives && cp /var/cache/apt/archives/*.deb ~/apt-archives/
+      - name: Cache des paquets enregistré
+        if: steps.cache-apt.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/apt-archives
+          key: ${{ steps.cache-apt.outputs.cache-primary-key }}
+      - run: npm run e2e
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -76,6 +76,6 @@ Les autres réglages (schéma exposé `gatcha` dans Supabase, secrets GitHub, va
 ## Suivi
 
 - Plan validé par le merge de #18 (18/12), essai du partage compris.
-- [ ] #19 — socle Next.js
+- [x] #19 — socle Next.js : PR #22 (préréglage Next.js imposé dans `vercel.json` : projet Vercel créé avant le code)
 - [ ] #20 — tests et CI
 - [ ] #21 — essai du partage natif

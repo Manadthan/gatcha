@@ -47,15 +47,22 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 
 ## Stack et commandes
 
-Next.js 16 (App Router, TypeScript strict) · Tailwind 4 · ESLint · Prettier ; Vercel (région Paris `cdg1`,
+Next.js 16 (App Router, TypeScript strict) · Tailwind 4 · ESLint · Prettier · Vitest · Playwright · GitHub Actions ;
+Vercel (région Paris `cdg1`,
 `vercel.json`). Couleurs en jetons clair/sombre dans `src/app/globals.css` (`fond`, `surface`, `bordure`, `texte`,
 `doux`, `or`, `or-texte`, `sur-or`) : jamais de couleur en dur dans un composant.
 
 ```
 npm run dev        # serveur local
-npm run check      # lint + types : avant chaque commit, sortie montrée
+npm run check      # lint + types + tests unitaires : avant chaque commit, sortie montrée
 npm run build      # build de production
+npm run e2e        # Playwright 375 × 812 sur le build (Chromium ici ; WebKit seulement en CI)
 ```
+
+Tests unitaires à côté du code (`*.test.ts`), tests e2e dans `tests/e2e/`. CI (`.github/workflows/ci.yml`) :
+« Lint, types, tests, build » et « Tests e2e (iPhone 12 mini, Chromium + WebKit) » ; lire chaque tâche avant de
+dire « CI verte ». Installer avec **npm 11** (celui de Node 24) : npm 10 échoue sur les dépendances de Vitest
+(« Cannot read properties of null (reading 'edgesOut') », 18/12).
 
 ## Avancement
 

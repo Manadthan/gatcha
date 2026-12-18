@@ -24,8 +24,9 @@ Node 24 (`.nvmrc`), puis :
 ```
 npm install
 npm run dev     # http://localhost:3000
-npm run check   # lint + types
+npm run check   # lint + types + tests unitaires (Vitest)
 npm run build   # build de production
+npm run e2e     # tests Playwright sur un iPhone 12 mini simulé
 ```
 
 Aucune variable d'environnement à l'étape 1 (voir `.env.example`).
