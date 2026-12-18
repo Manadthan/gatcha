@@ -3,10 +3,11 @@
 > Étape 2 du playbook : **comment** construire ce que décrit `docs/SPEC.md` v1.1.
 > Source : `intent/intent.md` v1.3, `docs/SPEC.md` v1.1, `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.1 — 18/12/2026 — statut : **validée** au merge de cette version
+> Version 1.2 — 18/12/2026 — statut : **validée** au merge de cette version
 >
 > | Version | Date | Changements |
 > |---|---|---|
+> | 1.2 | 18/12/2026 | ADR-04 : tâche GitHub « Remettre mes tirages à zéro », pour le propriétaire seul (choix du 18/12, plan de l'étape 4) |
 > | 1.1 | 18/12/2026 | Tests e2e sur l'iPhone 13 (390 × 844) ; le fond d'écran 1179 × 2556 reste (même proportion 19,5:9, plus grand que l'écran du 13 : 1170 × 2532) |
 > | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : images publiques à noms introuvables (ADR-02), propriétaire seul d'abord puis les amis (§9) |
 > | 0.1 | 18/12/2026 | Première version : ADR-01 à 07, données, pages, tests, plan |
@@ -91,6 +92,8 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
 - Les amis n'ont **aucun droit d'écriture** sur `gatcha.tirages` : impossible de choisir sa carte en appelant
   l'API. Ils ne lisent que leurs propres tirages.
 - Le compte à rebours (US-04) part du prochain minuit de Paris, calculé par le serveur.
+- **Remise à zéro** (choix du 18/12) : la tâche GitHub « Remettre mes tirages à zéro », lancée à la main, efface les
+  tirages du **propriétaire seul** (pour essayer le tirage), jamais ceux d'un ami.
 
 ### ADR-05 — Invitations par lien, comptes créés par le serveur
 - Jeton aléatoire de 32 octets ; la base ne garde que son **empreinte SHA-256** (comme ADR-16 de nintendo-db) ;
