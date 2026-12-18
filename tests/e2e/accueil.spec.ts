@@ -1,15 +1,21 @@
 import { expect, test } from "@playwright/test";
+import { PROPRIETAIRE_TEST } from "./comptes";
 
-test.describe("Page d'attente (étape 1)", () => {
-  test("affiche la marque et l'annonce, sans défilement de côté", async ({
+// Connecté en propriétaire (connexion.setup.ts).
+test.describe("Accueil d'attente (étapes 1 et 2)", () => {
+  test("affiche la marque, l'initiale du compte et l'annonce, sans défilement de côté", async ({
     page,
   }) => {
     await page.goto("/");
+    await expect(page.getByText("GATCHA", { exact: true })).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "GATCHA", exact: true }),
-    ).toBeVisible();
+      page.getByLabel(`Compte de ${PROPRIETAIRE_TEST.pseudo}`),
+    ).toHaveText("P");
     await expect(
-      page.getByText("Les premières cartes arrivent bientôt."),
+      page.getByRole("heading", {
+        name: "Les premières cartes arrivent bientôt.",
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
       page.getByText("Projet de fan, non affilié aux ayants droit des œuvres."),
