@@ -66,8 +66,9 @@
 ### Étape 6 — Maintenir
 - Les retours d'usage et incidents redeviennent une **intention** (issue « intent ») qui repasse par le cycle.
 - Chaque bug corrigé laisse un **test de non-régression**.
-- Les **nouvelles collections** sont du contenu, pas du code : elles passent par la page d'administration,
-  sans PR. Seul un changement du site (cadre type, tirage, écrans) passe par le cycle complet.
+- Les **nouvelles collections** sont du contenu, préparé avec Claude : **une collection = une PR** (fichiers de
+  la collection seulement), vue sur la prévisualisation Vercel, publiée par le merge. Pas de spec ni de plan
+  pour une collection ; un changement du site (cadre type, tirage, écrans) passe par le cycle complet.
 - **Bilan** en fin de projet ou de grande étape : `docs/BILAN.md`.
 
 ## 3. Rôles (projet solo)

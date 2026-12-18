@@ -7,7 +7,8 @@ Lu par Claude au début de chaque session. Court par principe : les détails son
 Site de **cartes à tirer** : chaque jour, un ami invité tire **une carte** dans la collection de son choix
 (jeux vidéo, mangas, films : *Zelda: The Minish Cap*, *DBZ film 13*, *Cowboy Bebop, le film*…). Toutes les
 cartes partagent un **cadre type** ; un clic sur une carte ouvre l'**illustration plein écran au format iPhone**,
-à enregistrer comme fond d'écran. Le propriétaire crée les collections depuis une **page d'administration**.
+à enregistrer comme fond d'écran. Le propriétaire prépare les collections **avec Claude** : une PR par collection, publiée par son merge
+(pas de page d'administration).
 
 **Projet d'apprentissage** du SDLC avec Claude : explique brièvement *pourquoi* tu fais chaque choix et fais
 valider les décisions importantes (questions à choix). Le propriétaire travaille surtout depuis l'app Claude sur
@@ -23,7 +24,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 | Fichier | Contenu | Statut |
 |---|---|---|
 | `PLAYBOOK.md` | Méthode SDLC appliquée au projet | v1.0 à valider |
-| `intent/intent.md` | Problème, résultat attendu, décisions | v1.1 validée |
+| `intent/intent.md` | Problème, résultat attendu, décisions | v1.2 validée |
 | `docs/essais/` | Essais avant la spec (17/12 : cartes, cadre métal, fond d'écran recadré sur l'iPhone) | fait |
 
 ## Règles de travail
@@ -42,7 +43,7 @@ Suivre **`PLAYBOOK.md`** : intention → spec → design/maquettes → plan → 
 
 ## Avancement
 
-- [x] Phase 1 — Intention : `intent/intent.md` v1.1
+- [x] Phase 1 — Intention : `intent/intent.md` v1.2
 - [ ] Phase 2 — Essai sur l'iPhone fait (17/12) ; spec, design, maquettes (dont le **cadre type**) à faire
 - [ ] Phase 3 — Issues de l'étape 1
 - [ ] Phase 4+ — Développement par étapes
