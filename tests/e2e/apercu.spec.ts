@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator } from "@playwright/test";
-import { AMI_TEST, seConnecter } from "./comptes";
+import { AMI_TEST, PROPRIETAIRE_TEST, seConnecter } from "./comptes";
 
 // Le test lit le manifeste au lieu de nommer une collection : il couvre chaque collection ajoutée au dépôt sans être
 // modifié (docs/avancement/etape-03.md, PR 4).
@@ -25,8 +25,13 @@ const imageChargee = (image: Locator) =>
     .toBeGreaterThan(0);
 
 test.describe("Aperçu (US-10), propriétaire", () => {
-  test("liste toutes les collections du dépôt", async ({ page }) => {
-    await page.goto("/apercu");
+  test("liste toutes les collections du dépôt, depuis le menu du compte", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByLabel(`Compte de ${PROPRIETAIRE_TEST.pseudo}`).click();
+    await page.getByRole("link", { name: "Aperçu", exact: true }).click();
+    await expect(page).toHaveURL("/apercu");
     await expect(page.getByRole("heading", { name: "Aperçu" })).toBeVisible();
     if (collections.length === 0) {
       await expect(
@@ -93,10 +98,19 @@ test.describe("Aperçu (US-10), propriétaire", () => {
 test.describe("Aperçu, ami", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("un ami reçoit une page introuvable", async ({ page }) => {
+  test("un ami n'a pas le lien et reçoit une page introuvable", async ({
+    page,
+  }) => {
     await page.goto("/connexion");
     await seConnecter(page, AMI_TEST);
     await expect(page).toHaveURL("/");
+    await page.getByLabel(`Compte de ${AMI_TEST.pseudo}`).click();
+    await expect(
+      page.getByRole("button", { name: "Se déconnecter" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Aperçu", exact: true }),
+    ).toHaveCount(0);
     const reponse = await page.goto("/apercu");
     expect(reponse?.status()).toBe(404);
     await expect(

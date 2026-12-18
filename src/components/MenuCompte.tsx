@@ -1,7 +1,17 @@
+import Link from "next/link";
 import { seDeconnecter } from "@/app/actions/auth";
 
-/** Initiale du pseudo en haut à droite (maquettes, choix 1) ; un appui ouvre « Se déconnecter » (US-03). */
-export function MenuCompte({ pseudo }: { pseudo: string }) {
+/**
+ * Initiale du pseudo en haut à droite (maquettes, choix 1) ; un appui ouvre « Se déconnecter » (US-03), et pour le
+ * propriétaire « Aperçu » (US-10).
+ */
+export function MenuCompte({
+  pseudo,
+  proprietaire = false,
+}: {
+  pseudo: string;
+  proprietaire?: boolean;
+}) {
   return (
     <details className="relative">
       <summary
@@ -14,6 +24,14 @@ export function MenuCompte({ pseudo }: { pseudo: string }) {
       </summary>
       <div className="absolute top-12 right-0 z-10 min-w-52 rounded-xl border border-bordure bg-surface p-1.5 text-left shadow-lg">
         <p className="px-3 py-2 text-sm text-doux">{pseudo}</p>
+        {proprietaire && (
+          <Link
+            href="/apercu"
+            className="flex h-11 items-center rounded-lg px-3 font-semibold"
+          >
+            Aperçu
+          </Link>
+        )}
         <form action={seDeconnecter}>
           <button
             type="submit"
