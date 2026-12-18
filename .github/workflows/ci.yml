@@ -28,6 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Collections (US-10, ADR-02) : format, illustrations, logo transparent, images aux bonnes dimensions, manifeste à
+      # jour, et aucune carte de main retirée ni renumérotée (main récupérée pour la comparaison).
+      - name: Contrôle des collections
+        run: |
+          git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main
+          npm run collections -- --verifier --base origin/main
       - run: npm run build
 
   e2e:

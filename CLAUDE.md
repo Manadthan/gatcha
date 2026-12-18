@@ -58,6 +58,7 @@ npm run check      # lint + types + tests unitaires : avant chaque commit, sorti
 npm run build      # build de production
 npm run e2e        # Playwright 390 × 844 (iPhone 13) sur le build (Chromium ici ; WebKit seulement en CI) ;
                    # base locale requise : npx supabase start, puis .env.local (voir .env.example)
+npm run collections  # images des collections (public/c/) et manifeste ; --planche /dossier ; --verifier (CI)
 npm run db:start   # base Supabase locale (Docker) ; dans la session de Claude, lancer `dockerd` d'abord
 npm run db:test    # tests pgTAP (supabase/tests/database/)
 npm run db:types   # régénérer src/types/database.ts après une migration
