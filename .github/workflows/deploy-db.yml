@@ -3,11 +3,14 @@ name: Déploiement du schéma
 # Applique supabase/migrations/*.sql dans le schéma dédié `gatcha` du projet Supabase partagé (mon-site-sdlc,
 # DESIGN §4). Suivi dans `gatcha.schema_migrations` (jamais dans `supabase_migrations.schema_migrations`) pour ne
 # pas interférer avec les migrations de `mon-site-sdlc` et de `sega-db`. Copie de la tâche de sega-db.
+# Puis publie les collections du dépôt (ADR-01) : ajoute en base celles et les cartes qui n'y sont pas encore.
 on:
   push:
     branches: [main]
     paths:
       - "supabase/migrations/**"
+      - "collections/**"
+      - "scripts/publier.mjs"
       - ".github/workflows/deploy-db.yml"
   workflow_dispatch:
 
@@ -20,7 +23,7 @@ permissions:
 
 jobs:
   migrations:
-    name: Appliquer les migrations (schéma gatcha)
+    name: Appliquer les migrations et publier les collections (schéma gatcha)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -36,6 +39,10 @@ jobs:
             fi
           done
       - uses: actions/checkout@v5
+      # Node 24 : publier.mjs lit src/lib/collections/format.ts (types retirés par Node), sans npm ci.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
       - name: Appliquer les nouvelles migrations dans le schéma gatcha
         run: |
           node <<'NODE'
@@ -95,6 +102,40 @@ jobs:
               );
             }
             console.log("Migrations gatcha à jour.");
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          NODE
+      # Après les migrations (les tables doivent exister). Jamais de suppression : une carte retirée du dépôt reste
+      # en base ; le contrôle « aucune carte retirée » est fait en CI avant le merge.
+      - name: Publier les collections
+        run: |
+          node scripts/publier.mjs > "$RUNNER_TEMP/publication.sql"
+          if [ ! -s "$RUNNER_TEMP/publication.sql" ]; then
+            echo "Aucune collection dans le dépôt."
+            exit 0
+          fi
+          node <<'NODE'
+          const fs = require("node:fs");
+
+          const endpoint = `https://api.supabase.com/v1/projects/${process.env.SUPABASE_PROJECT_REF}/database/query`;
+          const query = fs.readFileSync(`${process.env.RUNNER_TEMP}/publication.sql`, "utf8");
+
+          (async () => {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ query }),
+            });
+            const text = await res.text();
+            if (!res.ok) throw new Error(`HTTP ${res.status}: ${text}`);
+            const publiees = JSON.parse(text);
+            if (publiees.length === 0) console.log("Rien de nouveau : tout est déjà publié.");
+            for (const { sorte, id } of publiees) console.log(`Publiée : ${sorte} ${id}`);
           })().catch((err) => {
             console.error(err);
             process.exit(1);
