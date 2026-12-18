@@ -74,6 +74,43 @@ export type Database = {
         };
         Relationships: [];
       };
+      tirages: {
+        Row: {
+          carte_id: string;
+          jour: string;
+          tire_le: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          carte_id: string;
+          jour: string;
+          tire_le?: string;
+          user_id: string;
+        };
+        Update: {
+          carte_id?: string;
+          jour?: string;
+          tire_le?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tirages_carte_id_fkey";
+            columns: ["carte_id"];
+            isOneToOne: false;
+            referencedRelation: "cartes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tirages_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "membres";
+            referencedColumns: ["user_id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -81,6 +118,13 @@ export type Database = {
     Functions: {
       a_acces: { Args: Record<PropertyKey, never>; Returns: boolean };
       est_proprietaire: { Args: Record<PropertyKey, never>; Returns: boolean };
+      tirer: {
+        Args: { collection: string };
+        Returns: {
+          carte: string;
+          nouvelle: boolean;
+        }[];
+      };
     };
     Enums: {
       role_membre: "proprietaire" | "ami";
