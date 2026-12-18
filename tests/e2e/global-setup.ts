@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { prochainMinuitDeParis } from "../../src/lib/tirage/jour";
 import {
   AMI_TEST,
   AUTRE_SITE_TEST,
@@ -26,6 +27,16 @@ export default async function globalSetup() {
     throw new Error(
       `Tests e2e refusés : « ${url} » n'est pas une base Supabase locale.`,
     );
+  }
+
+  // Une carte par jour de Paris : un lancement qui passerait minuit changerait de jour en plein test (CI de #65,
+  // 23 h 59). À moins de 5 minutes de minuit, on attend le nouveau jour.
+  const avantMinuit = prochainMinuitDeParis(new Date()).getTime() - Date.now();
+  if (avantMinuit < 5 * 60_000) {
+    console.log(
+      `Minuit (Paris) dans ${Math.ceil(avantMinuit / 1000)} s : attente du nouveau jour.`,
+    );
+    await new Promise((fin) => setTimeout(fin, avantMinuit + 2_000));
   }
 
   const admin = createClient(url, secret, {
