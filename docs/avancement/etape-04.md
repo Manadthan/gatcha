@@ -86,3 +86,20 @@ Aucun : la tâche de remise à zéro utilise les secrets de l'étape 2.
   arrive avec elle.
 - **Tirage enregistré à la fin de l'animation** : une carte perdue en fermant la page ; elle est à toi dès l'appui
   (US-05).
+
+## Suivi
+
+- Plan validé par le merge de #61 (18/12).
+- [x] PR 1 — table `tirages` et fonction `tirer()` : #62 ; migration 0003 appliquée en production
+- [x] PR 2 — jour de Paris, progression et ordre de l'accueil : #63
+- [x] PR 3 — accueil avec la carte du jour : #64
+- [x] PR 4 — tirer et retourner la carte : #65 ; tests e2e protégés contre un lancement à cheval sur minuit (CI du
+      18/12, 23 h 59)
+- [x] PR 5 — tâche GitHub « Remettre mes tirages à zéro » : #66
+- [x] Hors plan — tirage sans limite par jour pour le propriétaire (demande du 19/12, pour tester le site ; SPEC
+      v1.2, DESIGN v1.3) : #67 ; migration 0004 appliquée en production
+- Bandes noires autour du fond d'écran dans Safari (18/12) : barres de Safari, pas un défaut du site ; le plein
+  écran viendra de l'icône sur l'écran d'accueil (US-12, gardée pour l'étape 7, choix du 18/12).
+- Vérifié sur l'iPhone 13 en production le 19/12 : tirage, retournement, accueil, tirages sans limite, remise à
+  zéro.
+- **Étape terminée le 19/12/2026.**

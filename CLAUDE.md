@@ -88,6 +88,12 @@ Collections (étape 3, ADR-01, ADR-02) : `collections/{slug}/` (`collection.json
 publiées au merge par `deploy-db.yml` (`scripts/publier.mjs` : ajout, jamais de suppression). Recto du cadre type :
 `src/components/Carte.tsx`. Aperçu `/apercu` (propriétaire seul, `estProprietaire()`, sinon 404).
 
+Tirage (étape 4, ADR-04) : `gatcha.tirer()` choisit et enregistre (une carte par jour de Paris pour un ami ; sans
+limite pour le propriétaire, SPEC v1.2) ; accueil `src/app/page.tsx` (`src/lib/collections/accueil.ts`, `src/lib/tirage/`),
+page `/tirer/{collection}` (`src/components/Retournement.tsx`, action `src/app/actions/tirage.ts`). Tâche GitHub
+« Remettre mes tirages à zéro » (`remise-a-zero.yml`) : tirages du propriétaire seulement. Tests e2e : un compte de
+tirage par navigateur (`tests/e2e/comptes.ts`).
+
 ## Avancement
 
 - [x] Phase 1 — Intention : `intent/intent.md` v1.2
@@ -97,5 +103,6 @@ publiées au merge par `deploy-db.yml` (`scripts/publier.mjs` : ajout, jamais de
   - [x] Étape 1 — Socle (`docs/avancement/etape-01.md`) : #22 #23 #25 #26 ; partage natif vérifié sur l'iPhone 13
   - [x] Étape 2 — Base et connexion (`docs/avancement/etape-02.md`) : #32 #33 #34 ; connexion vérifiée sur l'iPhone 13
   - [x] Étape 3 — Collections (`docs/avancement/etape-03.md`) : #42 #43 #45 #46 #47 #48 #50 #53 ; *Minish Cap* publiée
-  - [ ] Étape 4 — Tirage : plan à écrire
+  - [x] Étape 4 — Tirage (`docs/avancement/etape-04.md`) : #62 à #67 ; tirage vérifié sur l'iPhone 13
+  - [ ] Étape 5 — Mes cartes et fonds d'écran : plan à écrire
 - [ ] Bilan : `docs/BILAN.md`
