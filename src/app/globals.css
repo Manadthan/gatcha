@@ -113,6 +113,14 @@
     letter-spacing: 0.12em;
     color: var(--color-or);
   }
+  .carte-dos-numero {
+    position: absolute;
+    top: 8%;
+    width: 100%;
+    text-align: center;
+    font: 800 calc(var(--w) * 0.1) / 1 var(--font-sans);
+    color: var(--color-or);
+  }
   /* Recto (essai du 17/12, maquette 06) : illustration plein cadre, logo centré en haut, bas sombre avec titre,
      numéro et marque. */
   .carte-illustration {

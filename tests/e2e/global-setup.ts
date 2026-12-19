@@ -4,6 +4,7 @@ import { prochainMinuitDeParis } from "../../src/lib/tirage/jour";
 import {
   AMI_TEST,
   AUTRE_SITE_TEST,
+  COMPTES_HISTORIQUE,
   COMPTES_ILLIMITE,
   COMPTES_TIRAGE,
   PROPRIETAIRE_TEST,
@@ -47,6 +48,11 @@ export default async function globalSetup() {
     { ...PROPRIETAIRE_TEST, sites: ["gatcha"], role: "proprietaire" as const },
     { ...AMI_TEST, sites: ["gatcha"], role: "ami" as const },
     ...Object.values(COMPTES_TIRAGE).map((c) => ({
+      ...c,
+      sites: ["gatcha"],
+      role: "ami" as const,
+    })),
+    ...Object.values(COMPTES_HISTORIQUE).map((c) => ({
       ...c,
       sites: ["gatcha"],
       role: "ami" as const,
