@@ -1,4 +1,4 @@
-// « Mes cartes » (US-07) : tes cartes par collection, les manquantes réduites à leur numéro. Pur : testé
+// « Mes cartes » (US-07) : tes cartes par collection (manquantes réduites à leur numéro) et par date. Pur : testé
 // sans base ; les données viennent du manifeste (ADR-01) et de tes tirages (RLS).
 import type {
   CarteDuManifeste,
@@ -20,6 +20,13 @@ export type CollectionDeMesCartes = {
   cases: Case[];
 };
 
+export type CarteParDate = {
+  carte: CarteDuManifeste;
+  collection: CollectionDuManifeste;
+  total: number;
+  tireLe: string;
+};
+
 export function mesCartes({
   collections,
   cartesPubliees,
@@ -29,9 +36,10 @@ export function mesCartes({
   cartesPubliees: CartePubliee[];
   /** Les tirages du membre (RLS : les siens). */
   tirages: TirageDeCarte[];
-}): CollectionDeMesCartes[] {
+}): { parCollection: CollectionDeMesCartes[]; parDate: CarteParDate[] } {
   const publiees = new Set(cartesPubliees.map((c) => c.id));
   const tireLe = new Map(tirages.map((t) => [t.carte_id, t.tire_le]));
+  const parDate: CarteParDate[] = [];
   const dernier = new Map<string, string>();
 
   const parCollection = collections.flatMap((collection) => {
@@ -42,6 +50,7 @@ export function mesCartes({
     const cases = cartes.map((carte): Case => {
       const le = tireLe.get(carte.id);
       if (!le) return { obtenue: false, numero: carte.numero };
+      parDate.push({ carte, collection, total: cartes.length, tireLe: le });
       if (le > (dernier.get(collection.slug) ?? ""))
         dernier.set(collection.slug, le);
       return { obtenue: true, carte, tireLe: le };
@@ -62,5 +71,30 @@ export function mesCartes({
       dernier.get(x.collection.slug) ?? "",
     ),
   );
-  return parCollection;
+  parDate.sort((x, y) => y.tireLe.localeCompare(x.tireLe));
+  return { parCollection, parDate };
+}
+
+const DATE = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  timeZone: "Europe/Paris",
+});
+const DATE_ANNEE = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Paris",
+});
+const ANNEE = new Intl.DateTimeFormat("fr-FR", {
+  year: "numeric",
+  timeZone: "Europe/Paris",
+});
+
+/** « 17 décembre » (heure de Paris) ; l'année seulement si ce n'est pas celle d'aujourd'hui. */
+export function dateDuTirage(tireLe: string, maintenant = new Date()): string {
+  const instant = new Date(tireLe);
+  return ANNEE.format(instant) === ANNEE.format(maintenant)
+    ? DATE.format(instant)
+    : DATE_ANNEE.format(instant);
 }

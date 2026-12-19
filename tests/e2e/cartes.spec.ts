@@ -88,6 +88,9 @@ test("par collection : progression, cartes obtenues, manquantes en dos numérot�
   await expect(
     page.getByRole("link", { name: "Mes cartes", exact: true }),
   ).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("link", { name: "Par collection", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
 
   const section = page.getByRole("region", { name: collection.nom });
   await expect(
@@ -117,6 +120,19 @@ test("par collection : progression, cartes obtenues, manquantes en dos numérot�
     () => document.documentElement.scrollWidth,
   );
   expect(largeur).toBeLessThanOrEqual(390);
+});
+
+test("par date : de la plus récente à la plus ancienne, avec la date", async () => {
+  await page.getByRole("link", { name: "Par date", exact: true }).click();
+  await expect(page).toHaveURL("/cartes?vue=date");
+  const lignes = page
+    .getByRole("list", { name: "Mes cartes par date" })
+    .getByRole("listitem");
+  await expect(lignes).toHaveCount(2);
+  await expect(lignes.nth(0)).toContainText(troisieme!.titre);
+  await expect(lignes.nth(0)).toContainText("Tirée le 17 décembre");
+  await expect(lignes.nth(1)).toContainText(premiere!.titre);
+  await expect(lignes.nth(1)).toContainText("Tirée le 15 décembre");
 });
 
 test("la barre d'onglets ramène à l'accueil", async () => {
