@@ -1,0 +1,37 @@
+name: Remettre mes tirages à zéro
+
+# Étape 4 (DESIGN v1.2, ADR-04) : efface les tirages du propriétaire, pour retester le tirage (prévisualisations
+# comprises : même base). Jamais ceux d'un ami (rôle « proprietaire » seulement). Lancée à la main : Actions →
+# « Remettre mes tirages à zéro » → Run workflow, puis « oui » à taper.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Tape « oui » pour effacer tous tes tirages"
+        required: true
+        type: string
+
+concurrency:
+  group: remise-a-zero
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  remise-a-zero:
+    name: Effacer les tirages du propriétaire
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Valeur du formulaire passée par l'environnement, jamais collée dans une commande (pas d'injection).
+      CONFIRMATION: ${{ inputs.confirmation }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Effacer mes tirages
+        run: node scripts/remise-a-zero.mjs
