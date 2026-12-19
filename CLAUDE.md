@@ -104,5 +104,5 @@ tirage par navigateur (`tests/e2e/comptes.ts`).
   - [x] Étape 2 — Base et connexion (`docs/avancement/etape-02.md`) : #32 #33 #34 ; connexion vérifiée sur l'iPhone 13
   - [x] Étape 3 — Collections (`docs/avancement/etape-03.md`) : #42 #43 #45 #46 #47 #48 #50 #53 ; *Minish Cap* publiée
   - [x] Étape 4 — Tirage (`docs/avancement/etape-04.md`) : #62 à #67 ; tirage vérifié sur l'iPhone 13
-  - [ ] Étape 5 — Mes cartes et fonds d'écran : plan à écrire
+  - [ ] Étape 5 — Mes cartes et fonds d'écran (`docs/avancement/etape-05.md`) : plan #69, PR #70 à #73
 - [ ] Bilan : `docs/BILAN.md`
