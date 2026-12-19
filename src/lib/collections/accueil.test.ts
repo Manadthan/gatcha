@@ -57,6 +57,24 @@ describe("accueil", () => {
     expect(toutComplete).toBe(false);
   });
 
+  it("propriétaire sans limite : pas de carte du jour, la progression reste", () => {
+    const minish = collection("minish-cap", 4);
+    const { lignes, carteDuJour } = accueil({
+      collections: [minish],
+      publiees: new Map([["minish-cap", "2026-12-01T00:00:00Z"]]),
+      cartesPubliees: toutesPubliees(minish),
+      tirages: [
+        tirage("minish-cap-01", "2026-12-18", "09:00"),
+        tirage("minish-cap-02", "2026-12-18", "10:00"),
+      ],
+      maintenant,
+      illimite: true,
+    });
+    expect(carteDuJour).toBeNull();
+    expect(lignes[0]).toMatchObject({ obtenues: 2, complete: false });
+    expect(lignes[0]?.vignette?.id).toBe("minish-cap-02");
+  });
+
   it("la carte du jour suit le jour de Paris (minuit passé à Paris, pas encore en UTC)", () => {
     const minish = collection("minish-cap", 2);
     const donnees = {

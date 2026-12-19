@@ -1,12 +1,13 @@
 # Conception — Gatcha
 
 > Étape 2 du playbook : **comment** construire ce que décrit `docs/SPEC.md` v1.1.
-> Source : `intent/intent.md` v1.3, `docs/SPEC.md` v1.1, `docs/essais/2026-12-17-iphone.md`.
+> Source : `intent/intent.md` v1.3, `docs/SPEC.md` v1.2, `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.2 — 18/12/2026 — statut : **validée** au merge de cette version
+> Version 1.3 — 19/12/2026 — statut : **validée** au merge de cette version
 >
 > | Version | Date | Changements |
 > |---|---|---|
+> | 1.3 | 19/12/2026 | ADR-04 : tirage sans limite par jour pour le propriétaire (SPEC v1.2) : colonne `hors_quota`, unique `(user_id, jour)` limité aux autres tirages |
 > | 1.2 | 18/12/2026 | ADR-04 : tâche GitHub « Remettre mes tirages à zéro », pour le propriétaire seul (choix du 18/12, plan de l'étape 4) |
 > | 1.1 | 18/12/2026 | Tests e2e sur l'iPhone 13 (390 × 844) ; le fond d'écran 1179 × 2556 reste (même proportion 19,5:9, plus grand que l'écran du 13 : 1170 × 2532) |
 > | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : images publiques à noms introuvables (ADR-02), propriétaire seul d'abord puis les amis (§9) |
@@ -94,6 +95,10 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
 - Le compte à rebours (US-04) part du prochain minuit de Paris, calculé par le serveur.
 - **Remise à zéro** (choix du 18/12) : la tâche GitHub « Remettre mes tirages à zéro », lancée à la main, efface les
   tirages du **propriétaire seul** (pour essayer le tirage), jamais ceux d'un ami.
+- **Propriétaire sans limite** (choix du 19/12, SPEC v1.2) : `tirer()` ne regarde pas le jour pour le rôle
+  `proprietaire` et marque ses tirages `hors_quota` ; l'unicité par jour devient un index unique partiel
+  `(user_id, jour) where not hors_quota`. Les amis ne peuvent pas écrire `hors_quota` (aucune écriture directe) ;
+  la clé `(user_id, carte_id)` garde « jamais de doublon » pour tous.
 
 ### ADR-05 — Invitations par lien, comptes créés par le serveur
 - Jeton aléatoire de 32 octets ; la base ne garde que son **empreinte SHA-256** (comme ADR-16 de nintendo-db) ;
@@ -125,7 +130,7 @@ Même stack que `nintendo-db` et `sega-db`, pour réutiliser ce que le propriét
 | `invitations` | `id`, `nom`, `empreinte` (unique), `type` (`invitation` / `mot-de-passe`), `user_id` (pour le mot de passe), `expire_le`, `utilisee_le`, `annulee_le`, `cree_le` | Aucun accès direct : serveur seulement (clé secrète) |
 | `collections` | `slug` (clé), `publiee_le` | Lecture par les membres ; écriture par `deploy-db.yml` seulement |
 | `cartes` | `id` (clé, `minish-cap-03`), `collection` (→ `collections`), `numero`, unique `(collection, numero)` | Idem ; jamais supprimée |
-| `tirages` | `user_id`, `carte_id` (→ `cartes`), `jour` (date de Paris), `tire_le` ; clé `(user_id, carte_id)`, unique `(user_id, jour)` | Lecture de ses tirages ; écriture par `tirer()` seulement |
+| `tirages` | `user_id`, `carte_id` (→ `cartes`), `jour` (date de Paris), `tire_le`, `hors_quota` (tirage du propriétaire) ; clé `(user_id, carte_id)`, unique `(user_id, jour)` hors `hors_quota` | Lecture de ses tirages ; écriture par `tirer()` seulement |
 
 Les titres, couleurs et images restent dans le dépôt (ADR-01) ; la progression (« 3 / 24 ») se calcule à la lecture.
 Migrations dans `supabase/migrations/`, appliquées au merge et suivies dans `gatcha.schema_migrations`

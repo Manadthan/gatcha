@@ -31,6 +31,20 @@ export const COMPTES_TIRAGE = {
   },
 } as const;
 
+/** Propriétaires du tirage sans limite (SPEC v1.2), un par navigateur comme COMPTES_TIRAGE. */
+export const COMPTES_ILLIMITE = {
+  "iphone-13": {
+    email: "e2e-illimite-chromium@exemple.fr",
+    password: "Mot-de-passe-e2e-47",
+    pseudo: "Illimite-Chromium",
+  },
+  "iphone-13-webkit": {
+    email: "e2e-illimite-webkit@exemple.fr",
+    password: "Mot-de-passe-e2e-48",
+    pseudo: "Illimite-WebKit",
+  },
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",

@@ -77,6 +77,7 @@ export type Database = {
       tirages: {
         Row: {
           carte_id: string;
+          hors_quota: boolean;
           jour: string;
           tire_le: string;
           user_id: string;
@@ -84,12 +85,14 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           carte_id: string;
+          hors_quota?: boolean;
           jour: string;
           tire_le?: string;
           user_id: string;
         };
         Update: {
           carte_id?: string;
+          hors_quota?: boolean;
           jour?: string;
           tire_le?: string;
           user_id?: string;

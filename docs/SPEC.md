@@ -3,10 +3,11 @@
 > Étape 2 du playbook : **quoi construire**, pas comment (les choix techniques iront dans `docs/DESIGN.md`).
 > Source : `intent/intent.md` v1.3 et `docs/essais/2026-12-17-iphone.md`.
 >
-> Version 1.1 — 18/12/2026 — statut : **validée** au merge de cette version
+> Version 1.2 — 19/12/2026 — statut : **validée** au merge de cette version
 >
 > | Version | Date | Changements |
 > |---|---|---|
+> | 1.2 | 19/12/2026 | US-05 : tirage sans limite par jour pour le propriétaire (choix du 19/12, pour tester le site) ; les amis gardent une carte par jour |
 > | 1.1 | 18/12/2026 | Appareil principal : iPhone 13 (390 × 844) au lieu de l'iPhone 12 mini (375 × 812) |
 > | 1.0 | 18/12/2026 | Questions tranchées par le propriétaire : écran « Amis » (US-01), cartes manquantes en dos de carte (US-07) ; les 5 propositions de la §7 deviennent des décisions |
 > | 0.1 | 18/12/2026 | Première version : US-01 à US-12 |
@@ -96,6 +97,9 @@ Priorités : **M** = indispensable (v1), **S** = souhaitable, **C** = bonus.
       apparaît dans mon historique (US-07).
 - [ ] Quand j'ai complété toutes les collections : « Tu as toutes les cartes ! La prochaine collection arrive
       bientôt. »
+- [ ] **Exception du propriétaire** (choix du 19/12, pour tester le site) : pas de limite par jour, il tire autant
+      qu'il veut ; toujours une carte qu'il n'a pas (jamais de doublon). Son accueil propose toujours de tirer, sans
+      compte à rebours. Une collection complète se vide avec la tâche « Remettre mes tirages à zéro » (DESIGN ADR-04).
 
 #### US-06 — Découvrir la carte avec une petite mise en scène (S)
 *En tant qu'ami, je vis le tirage comme l'ouverture d'une carte.*
