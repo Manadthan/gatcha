@@ -14,6 +14,23 @@ export const AMI_TEST = {
   pseudo: "Lea-64",
 } as const;
 
+/**
+ * Comptes du tirage (US-05), un par navigateur : Chromium et WebKit tournent en même temps en CI, et un compte
+ * n'a qu'une carte par jour.
+ */
+export const COMPTES_TIRAGE = {
+  "iphone-13": {
+    email: "e2e-tirage-chromium@exemple.fr",
+    password: "Mot-de-passe-e2e-45",
+    pseudo: "Tirage-Chromium",
+  },
+  "iphone-13-webkit": {
+    email: "e2e-tirage-webkit@exemple.fr",
+    password: "Mot-de-passe-e2e-46",
+    pseudo: "Tirage-WebKit",
+  },
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",

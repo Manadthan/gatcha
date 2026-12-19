@@ -1,10 +1,16 @@
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { AMI_TEST, AUTRE_SITE_TEST, PROPRIETAIRE_TEST } from "./comptes";
+import { prochainMinuitDeParis } from "../../src/lib/tirage/jour";
+import {
+  AMI_TEST,
+  AUTRE_SITE_TEST,
+  COMPTES_TIRAGE,
+  PROPRIETAIRE_TEST,
+} from "./comptes";
 
 /**
  * Crée les comptes de test sur la base Supabase locale (inscriptions fermées : API d'administration) : le
- * propriétaire et un ami, avec l'accès « gatcha » (ADR-03) et leur ligne membres, et un compte d'un autre site.
+ * propriétaire, un ami et les comptes du tirage, avec l'accès « gatcha » (ADR-03) et leur ligne membres, et un compte d'un autre site.
  * Publie les collections du manifeste (comme deploy-db.yml) et efface les tirages des comptes de test (une carte
  * par jour : chaque lancement repart de zéro, étape 4).
  */
@@ -23,12 +29,27 @@ export default async function globalSetup() {
     );
   }
 
+  // Une carte par jour de Paris : un lancement qui passerait minuit changerait de jour en plein test (CI de #65,
+  // 23 h 59). À moins de 5 minutes de minuit, on attend le nouveau jour.
+  const avantMinuit = prochainMinuitDeParis(new Date()).getTime() - Date.now();
+  if (avantMinuit < 5 * 60_000) {
+    console.log(
+      `Minuit (Paris) dans ${Math.ceil(avantMinuit / 1000)} s : attente du nouveau jour.`,
+    );
+    await new Promise((fin) => setTimeout(fin, avantMinuit + 2_000));
+  }
+
   const admin = createClient(url, secret, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const comptes = [
     { ...PROPRIETAIRE_TEST, sites: ["gatcha"], role: "proprietaire" as const },
     { ...AMI_TEST, sites: ["gatcha"], role: "ami" as const },
+    ...Object.values(COMPTES_TIRAGE).map((c) => ({
+      ...c,
+      sites: ["gatcha"],
+      role: "ami" as const,
+    })),
     { ...AUTRE_SITE_TEST, sites: ["mon-site-sdlc"] },
   ];
   const { data: existants, error } = await admin.auth.admin.listUsers();

@@ -165,6 +165,33 @@
     letter-spacing: 0.06em;
     color: var(--color-or);
   }
+  /* Retournement de la carte tirée (US-06) : le dos pivote et révèle le recto ; coupé avec « Réduire les
+     animations » (SPEC §5). */
+  .retournement {
+    perspective: 1200px;
+  }
+  .retournement-int {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .retournement-int.retournee {
+    transform: rotateY(180deg);
+  }
+  .retournement-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .retournement-recto {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .retournement-int {
+      transition: none;
+    }
+  }
   /* Fond d'écran plein écran (US-09, US-10) : noir et bouton clair dans les deux thèmes, comme les cartes. */
   .plein-ecran {
     position: fixed;
