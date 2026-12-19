@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CollectionDuManifeste } from "../collections/apercu";
-import { mesCartes } from "./historique";
+import { dateDuTirage, mesCartes } from "./historique";
 
 const collection = (slug: string, nombre: number): CollectionDuManifeste => ({
   slug,
@@ -27,7 +27,7 @@ describe("mesCartes", () => {
   const bebop = collection("bebop", 2);
 
   it("par collection : ordre des numéros, manquantes réduites à leur numéro", () => {
-    const parCollection = mesCartes({
+    const { parCollection } = mesCartes({
       collections: [minish],
       cartesPubliees: publiees(minish),
       tirages: [
@@ -52,7 +52,7 @@ describe("mesCartes", () => {
   });
 
   it("une manquante ne porte ni titre ni image (ADR-02)", () => {
-    const parCollection = mesCartes({
+    const { parCollection } = mesCartes({
       collections: [minish],
       cartesPubliees: publiees(minish),
       tirages: [],
@@ -62,7 +62,7 @@ describe("mesCartes", () => {
   });
 
   it("seulement les cartes publiées ; collection sans carte publiée absente", () => {
-    const parCollection = mesCartes({
+    const { parCollection } = mesCartes({
       collections: [minish, bebop],
       cartesPubliees: publiees(minish).slice(0, 3),
       tirages: [],
@@ -74,7 +74,7 @@ describe("mesCartes", () => {
 
   it("collections du dernier tirage d'abord, sans carte à la fin", () => {
     const dbz = collection("dbz", 3);
-    const parCollection = mesCartes({
+    const { parCollection } = mesCartes({
       collections: [dbz, minish, bebop],
       cartesPubliees: publiees(dbz, minish, bebop),
       tirages: [
@@ -87,5 +87,42 @@ describe("mesCartes", () => {
       "minish-cap",
       "dbz",
     ]);
+  });
+
+  it("par date : de la plus récente à la plus ancienne, toutes collections", () => {
+    const { parDate } = mesCartes({
+      collections: [minish, bebop],
+      cartesPubliees: publiees(minish, bebop),
+      tirages: [
+        { carte_id: "minish-cap-02", tire_le: "2026-12-16T10:00:00Z" },
+        { carte_id: "bebop-01", tire_le: "2026-12-18T10:00:00Z" },
+        { carte_id: "minish-cap-04", tire_le: "2026-12-17T10:00:00Z" },
+      ],
+    });
+    expect(parDate.map((c) => [c.carte.id, c.total])).toEqual([
+      ["bebop-01", 2],
+      ["minish-cap-04", 4],
+      ["minish-cap-02", 4],
+    ]);
+  });
+});
+
+describe("dateDuTirage", () => {
+  const maintenant = new Date("2026-12-19T12:00:00Z");
+
+  it("jour et mois, à l'heure de Paris", () => {
+    expect(dateDuTirage("2026-12-17T10:00:00Z", maintenant)).toBe(
+      "17 décembre",
+    );
+    // 23 h 30 UTC le 17 = 0 h 30 le 18 à Paris.
+    expect(dateDuTirage("2026-12-17T23:30:00Z", maintenant)).toBe(
+      "18 décembre",
+    );
+  });
+
+  it("l'année seulement si ce n'est pas l'année en cours", () => {
+    expect(dateDuTirage("2025-12-17T10:00:00Z", maintenant)).toBe(
+      "17 décembre 2025",
+    );
   });
 });
