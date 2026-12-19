@@ -45,6 +45,20 @@ export const COMPTES_ILLIMITE = {
   },
 } as const;
 
+/** Amis de « Mes cartes » (US-07), un par navigateur : leurs tirages sont écrits par le test (cartes.spec.ts). */
+export const COMPTES_HISTORIQUE = {
+  "iphone-13": {
+    email: "e2e-histo-chromium@exemple.fr",
+    password: "Mot-de-passe-e2e-49",
+    pseudo: "Histo-Chromium",
+  },
+  "iphone-13-webkit": {
+    email: "e2e-histo-webkit@exemple.fr",
+    password: "Mot-de-passe-e2e-50",
+    pseudo: "Histo-WebKit",
+  },
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",

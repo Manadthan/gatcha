@@ -1,15 +1,15 @@
+import { BarreOnglets } from "@/components/BarreOnglets";
 import { Carte } from "@/components/Carte";
 import { CompteARebours } from "@/components/CompteARebours";
+import { EnTete } from "@/components/EnTete";
 import { LigneCollection } from "@/components/LigneCollection";
-import { MenuCompte } from "@/components/MenuCompte";
 import { estProprietaire, pseudoConnecte } from "@/lib/auth/membre";
 import { chargerAccueil } from "@/lib/tirage/charger";
 import { libelleRebours, prochainMinuitDeParis } from "@/lib/tirage/jour";
 
 /**
  * Accueil (US-04, maquettes 01 et 04) : en tête, « Ta carte du jour t'attend » ou la carte tirée aujourd'hui et le
- * temps avant minuit (heure de Paris) ; puis les collections publiées. Sans barre d'onglets : elle arrive avec
- * « Mes cartes » (étape 5).
+ * temps avant minuit (heure de Paris) ; puis les collections publiées ; barre d'onglets en bas (étape 5).
  */
 export default async function Accueil() {
   const maintenant = new Date();
@@ -25,13 +25,8 @@ export default async function Accueil() {
     : undefined;
 
   return (
-    <main className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <header className="flex items-center justify-between pr-2.5 pl-[18px]">
-        <p className="text-[22px] leading-none font-black tracking-[0.04em] text-or-texte">
-          GATCHA
-        </p>
-        <MenuCompte pseudo={pseudo} proprietaire={proprietaire} />
-      </header>
+    <main className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <EnTete pseudo={pseudo} proprietaire={proprietaire} />
 
       <div className="flex flex-1 flex-col gap-4 px-4 pt-3">
         {lignes.length === 0 ? (
@@ -116,6 +111,7 @@ export default async function Accueil() {
       <p className="mt-6 px-6 text-center text-xs text-doux">
         Projet de fan, non affilié aux ayants droit des œuvres.
       </p>
+      <BarreOnglets actif="tirer" />
     </main>
   );
 }
