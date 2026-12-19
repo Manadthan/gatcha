@@ -4,6 +4,7 @@ import { prochainMinuitDeParis } from "../../src/lib/tirage/jour";
 import {
   AMI_TEST,
   AUTRE_SITE_TEST,
+  COMPTES_ILLIMITE,
   COMPTES_TIRAGE,
   PROPRIETAIRE_TEST,
 } from "./comptes";
@@ -49,6 +50,11 @@ export default async function globalSetup() {
       ...c,
       sites: ["gatcha"],
       role: "ami" as const,
+    })),
+    ...Object.values(COMPTES_ILLIMITE).map((c) => ({
+      ...c,
+      sites: ["gatcha"],
+      role: "proprietaire" as const,
     })),
     { ...AUTRE_SITE_TEST, sites: ["mon-site-sdlc"] },
   ];

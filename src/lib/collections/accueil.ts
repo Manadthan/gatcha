@@ -35,6 +35,7 @@ export function accueil({
   cartesPubliees,
   tirages,
   maintenant,
+  illimite = false,
 }: {
   collections: CollectionDuManifeste[];
   /** Date de première publication par collection (absente : pas encore publiée). */
@@ -43,6 +44,8 @@ export function accueil({
   /** Les tirages du membre (RLS : les siens). */
   tirages: TirageLu[];
   maintenant: Date;
+  /** Propriétaire : pas de limite par jour (SPEC v1.2), donc jamais de « carte du jour » qui bloque le tirage. */
+  illimite?: boolean;
 }): Accueil {
   const publieesParId = new Set(cartesPubliees.map((c) => c.id));
   const tirageParCarte = new Map(tirages.map((t) => [t.carte_id, t]));
@@ -63,7 +66,7 @@ export function accueil({
           .tire_le.localeCompare(tirageParCarte.get(x.id)!.tire_le),
       );
     for (const carte of obtenues) {
-      if (tirageParCarte.get(carte.id)!.jour === aujourdHui)
+      if (!illimite && tirageParCarte.get(carte.id)!.jour === aujourdHui)
         carteDuJour = { carte, collection };
     }
     const recente =

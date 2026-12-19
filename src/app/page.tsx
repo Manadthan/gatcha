@@ -86,6 +86,11 @@ export default async function Accueil() {
             <p className="mt-1 text-doux">
               Choisis une collection, puis tire ta carte.
             </p>
+            {proprietaire && (
+              <p className="mt-1 text-sm font-semibold text-or-texte">
+                Propriétaire : tirages sans limite.
+              </p>
+            )}
           </div>
         )}
 
