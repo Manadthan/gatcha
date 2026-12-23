@@ -73,6 +73,20 @@ export const COMPTES_CARTE = {
   },
 } as const;
 
+/** Amis du fond d'écran (US-09), un par navigateur (fond.spec.ts). */
+export const COMPTES_FOND = {
+  "iphone-13": {
+    email: "e2e-fond-chromium@exemple.fr",
+    password: "Mot-de-passe-e2e-53",
+    pseudo: "Fond-Chromium",
+  },
+  "iphone-13-webkit": {
+    email: "e2e-fond-webkit@exemple.fr",
+    password: "Mot-de-passe-e2e-54",
+    pseudo: "Fond-WebKit",
+  },
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",

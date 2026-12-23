@@ -207,6 +207,26 @@
     z-index: 20;
     background: black;
   }
+  /* Boutons ronds posés sur le fond d'écran (maquette 07) et indice sous « Enregistrer ». */
+  .plein-ecran-pastille {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.6);
+    color: white;
+    font-weight: 600;
+  }
+  .plein-ecran-indice {
+    color: white;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+  }
+  /* Voile sous l'aide du fond d'écran (maquette 08). */
+  .plein-ecran-voile {
+    background: rgb(0 0 0 / 0.5);
+  }
   .plein-ecran-fermer {
     position: absolute;
     top: max(0.75rem, env(safe-area-inset-top));
