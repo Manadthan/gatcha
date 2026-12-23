@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Carte } from "@/components/Carte";
 
@@ -89,6 +90,12 @@ export function CarteEnGrand({
           {collection.nom} · N° {affichee.numero} / {total} · tirée le{" "}
           {affichee.date}
         </p>
+        <Link
+          href={`/cartes/${affichee.id}/fond`}
+          className="mt-5 block h-12 rounded-full bg-or leading-12 font-bold text-sur-or"
+        >
+          Fond d&apos;écran
+        </Link>
       </div>
     </>
   );

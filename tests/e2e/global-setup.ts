@@ -5,6 +5,7 @@ import {
   AMI_TEST,
   AUTRE_SITE_TEST,
   COMPTES_CARTE,
+  COMPTES_FOND,
   COMPTES_HISTORIQUE,
   COMPTES_ILLIMITE,
   COMPTES_TIRAGE,
@@ -49,6 +50,11 @@ export default async function globalSetup() {
     { ...PROPRIETAIRE_TEST, sites: ["gatcha"], role: "proprietaire" as const },
     { ...AMI_TEST, sites: ["gatcha"], role: "ami" as const },
     ...Object.values(COMPTES_TIRAGE).map((c) => ({
+      ...c,
+      sites: ["gatcha"],
+      role: "ami" as const,
+    })),
+    ...Object.values(COMPTES_FOND).map((c) => ({
       ...c,
       sites: ["gatcha"],
       role: "ami" as const,

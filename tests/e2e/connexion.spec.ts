@@ -27,8 +27,8 @@ test.describe("Connexion (US-03)", () => {
     );
     expect(largeur).toBeLessThanOrEqual(390);
 
-    await page.goto("/essai-partage");
-    await expect(page).toHaveURL("/connexion?suite=%2Fessai-partage");
+    await page.goto("/cartes");
+    await expect(page).toHaveURL("/connexion?suite=%2Fcartes");
   });
 
   test("mauvais mot de passe ou e-mail inconnu : un seul message", async ({
@@ -52,9 +52,9 @@ test.describe("Connexion (US-03)", () => {
   test("connexion : retour à la page demandée, session gardée des mois", async ({
     page,
   }) => {
-    await page.goto("/essai-partage");
+    await page.goto("/cartes");
     await seConnecter(page, PROPRIETAIRE_TEST);
-    await expect(page).toHaveURL("/essai-partage");
+    await expect(page).toHaveURL("/cartes");
 
     // Cookie de session persistant (pas un cookie de session du navigateur) : il survit à la fermeture de Safari.
     const cookies = await page.context().cookies();

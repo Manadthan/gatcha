@@ -11,14 +11,17 @@ type Etat =
 
 /**
  * Bouton « Enregistrer » d'un fond d'écran (ADR-06). Le fichier est préparé dès l'ouverture : Safari n'accepte le
- * partage que pendant le toucher, sans attente (téléchargement) entre le toucher et l'appel.
+ * partage que pendant le toucher, sans attente (téléchargement) entre le toucher et l'appel. `apresPartage` : appelé
+ * quand la feuille de partage a été menée à son terme (l'aide de US-09 suit).
  */
 export function EnregistrerFond({
   src,
   nomFichier,
+  apresPartage,
 }: {
   src: string;
   nomFichier: string;
+  apresPartage?: () => void;
 }) {
   const fichier = useRef<File | null>(null);
   const [etat, setEtat] = useState<Etat>({ type: "chargement" });
@@ -53,12 +56,14 @@ export function EnregistrerFond({
     if (!f) return;
     if (modeEnregistrement(navigator, f) === "partage") {
       navigator.share({ files: [f] }).then(
-        () =>
+        () => {
           setEtat({
             type: "message",
             texte:
               "C'est fait : si tu as choisi « Enregistrer l'image », elle est dans Photos.",
-          }),
+          });
+          apresPartage?.();
+        },
         (erreur: unknown) => {
           if (estAnnulation(erreur)) return;
           const nom = erreur instanceof Error ? erreur.name : "inconnue";
