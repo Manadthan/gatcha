@@ -2,6 +2,145 @@
   "version": 1,
   "collections": [
     {
+      "slug": "films-dbz",
+      "nom": "Les films DBZ",
+      "oeuvre": "Dragon Ball Z, les films (1989–1995)",
+      "accent": "#e8731c",
+      "logo": "/c/f847d0ca2f54e809.webp",
+      "cartes": [
+        {
+          "id": "films-dbz-01",
+          "numero": 1,
+          "titre": "À la poursuite de Garlic",
+          "carte": {
+            "petite": "/c/a5609dcaa9490eb7-360.webp",
+            "grande": "/c/a5609dcaa9490eb7-1080.webp"
+          },
+          "fond": "/c/21f68000ed46477b.jpg"
+        },
+        {
+          "id": "films-dbz-02",
+          "numero": 2,
+          "titre": "Le Robot des glaces",
+          "carte": {
+            "petite": "/c/ffd3322f71c8c48b-360.webp",
+            "grande": "/c/ffd3322f71c8c48b-1080.webp"
+          },
+          "fond": "/c/03896751efb4bd09.jpg"
+        },
+        {
+          "id": "films-dbz-03",
+          "numero": 3,
+          "titre": "Le Combat fratricide",
+          "carte": {
+            "petite": "/c/fa117a6414ca27aa-360.webp",
+            "grande": "/c/fa117a6414ca27aa-1080.webp"
+          },
+          "fond": "/c/ae8850084f53eb87.jpg"
+        },
+        {
+          "id": "films-dbz-04",
+          "numero": 4,
+          "titre": "Le Super Saïyen",
+          "carte": {
+            "petite": "/c/a6fc3f0b35911819-360.webp",
+            "grande": "/c/a6fc3f0b35911819-1080.webp"
+          },
+          "fond": "/c/ad10c8408cb02158.jpg"
+        },
+        {
+          "id": "films-dbz-05",
+          "numero": 5,
+          "titre": "La Revanche de Cooler",
+          "carte": {
+            "petite": "/c/7601672b72d62100-360.webp",
+            "grande": "/c/7601672b72d62100-1080.webp"
+          },
+          "fond": "/c/d0dbee26d4168739.jpg"
+        },
+        {
+          "id": "films-dbz-06",
+          "numero": 6,
+          "titre": "Cent mille guerriers de métal",
+          "carte": {
+            "petite": "/c/f45260f7870a6e8b-360.webp",
+            "grande": "/c/f45260f7870a6e8b-1080.webp"
+          },
+          "fond": "/c/2c72083ba9dbfeb2.jpg"
+        },
+        {
+          "id": "films-dbz-07",
+          "numero": 7,
+          "titre": "L'Offensive des cyborgs",
+          "carte": {
+            "petite": "/c/2d5dacb38d870301-360.webp",
+            "grande": "/c/2d5dacb38d870301-1080.webp"
+          },
+          "fond": "/c/720704a10991eda0.jpg"
+        },
+        {
+          "id": "films-dbz-08",
+          "numero": 8,
+          "titre": "Broly le super guerrier",
+          "carte": {
+            "petite": "/c/6a7df6c76d5fe143-360.webp",
+            "grande": "/c/6a7df6c76d5fe143-1080.webp"
+          },
+          "fond": "/c/07a327995ef4fc23.jpg"
+        },
+        {
+          "id": "films-dbz-09",
+          "numero": 9,
+          "titre": "Les Mercenaires de l'espace",
+          "carte": {
+            "petite": "/c/f0c9fd0445a28f94-360.webp",
+            "grande": "/c/f0c9fd0445a28f94-1080.webp"
+          },
+          "fond": "/c/11856c07d5fb92d0.jpg"
+        },
+        {
+          "id": "films-dbz-10",
+          "numero": 10,
+          "titre": "Rivaux dangereux",
+          "carte": {
+            "petite": "/c/fa2f9e2837a33640-360.webp",
+            "grande": "/c/fa2f9e2837a33640-1080.webp"
+          },
+          "fond": "/c/c50be7b4d2314368.jpg"
+        },
+        {
+          "id": "films-dbz-11",
+          "numero": 11,
+          "titre": "Attaque Super Warrior !",
+          "carte": {
+            "petite": "/c/21e9c9816e988e32-360.webp",
+            "grande": "/c/21e9c9816e988e32-1080.webp"
+          },
+          "fond": "/c/b529c091d089020a.jpg"
+        },
+        {
+          "id": "films-dbz-12",
+          "numero": 12,
+          "titre": "Fusions",
+          "carte": {
+            "petite": "/c/31f71f6f51f9fe8a-360.webp",
+            "grande": "/c/31f71f6f51f9fe8a-1080.webp"
+          },
+          "fond": "/c/ddfad3a825ca19bf.jpg"
+        },
+        {
+          "id": "films-dbz-13",
+          "numero": 13,
+          "titre": "L'Attaque du dragon",
+          "carte": {
+            "petite": "/c/baa69eb853f08fec-360.webp",
+            "grande": "/c/baa69eb853f08fec-1080.webp"
+          },
+          "fond": "/c/0d3dc431d0d357a9.jpg"
+        }
+      ]
+    },
+    {
       "slug": "minish-cap",
       "nom": "The Minish Cap",
       "oeuvre": "The Legend of Zelda: The Minish Cap (2004)",

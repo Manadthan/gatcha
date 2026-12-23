@@ -1,0 +1,20 @@
+{
+  "nom": "Les films DBZ",
+  "oeuvre": "Dragon Ball Z, les films (1989–1995)",
+  "accent": "#e8731c",
+  "cartes": [
+    { "numero": 1, "titre": "À la poursuite de Garlic" },
+    { "numero": 2, "titre": "Le Robot des glaces" },
+    { "numero": 3, "titre": "Le Combat fratricide" },
+    { "numero": 4, "titre": "Le Super Saïyen" },
+    { "numero": 5, "titre": "La Revanche de Cooler" },
+    { "numero": 6, "titre": "Cent mille guerriers de métal" },
+    { "numero": 7, "titre": "L'Offensive des cyborgs" },
+    { "numero": 8, "titre": "Broly le super guerrier" },
+    { "numero": 9, "titre": "Les Mercenaires de l'espace" },
+    { "numero": 10, "titre": "Rivaux dangereux" },
+    { "numero": 11, "titre": "Attaque Super Warrior !" },
+    { "numero": 12, "titre": "Fusions" },
+    { "numero": 13, "titre": "L'Attaque du dragon" }
+  ]
+}
