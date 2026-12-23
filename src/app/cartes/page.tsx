@@ -78,26 +78,28 @@ export default async function MesCartes({
               className="flex flex-col gap-3"
             >
               {parDate.map(({ carte, collection, total, tireLe }) => (
-                <li
-                  key={carte.id}
-                  className="flex items-center gap-4 rounded-2xl border border-bordure bg-surface p-3"
-                >
-                  <Carte
-                    carte={carte}
-                    total={total}
-                    accent={collection.accent}
-                    logo={collection.logo}
-                    largeur={64}
-                  />
-                  <div className="min-w-0">
-                    <p className="leading-tight font-bold">{carte.titre}</p>
-                    <p className="text-sm text-doux">
-                      {collection.nom} · N° {carte.numero}
-                    </p>
-                    <p className="mt-1 text-sm text-or-texte">
-                      Tirée le {dateDuTirage(tireLe, maintenant)}
-                    </p>
-                  </div>
+                <li key={carte.id}>
+                  <Link
+                    href={`/cartes/${carte.id}`}
+                    className="flex items-center gap-4 rounded-2xl border border-bordure bg-surface p-3"
+                  >
+                    <Carte
+                      carte={carte}
+                      total={total}
+                      accent={collection.accent}
+                      logo={collection.logo}
+                      largeur={64}
+                    />
+                    <div className="min-w-0">
+                      <p className="leading-tight font-bold">{carte.titre}</p>
+                      <p className="text-sm text-doux">
+                        {collection.nom} · N° {carte.numero}
+                      </p>
+                      <p className="mt-1 text-sm text-or-texte">
+                        Tirée le {dateDuTirage(tireLe, maintenant)}
+                      </p>
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -125,14 +127,20 @@ export default async function MesCartes({
               <ul className="grid grid-cols-3 justify-items-center gap-3">
                 {cases.map((c) =>
                   c.obtenue ? (
-                    <li key={c.carte.id} aria-label={c.carte.titre}>
-                      <Carte
-                        carte={c.carte}
-                        total={total}
-                        accent={collection.accent}
-                        logo={collection.logo}
-                        largeur={LARGEUR}
-                      />
+                    <li key={c.carte.id}>
+                      <Link
+                        href={`/cartes/${c.carte.id}`}
+                        aria-label={c.carte.titre}
+                        className="block"
+                      >
+                        <Carte
+                          carte={c.carte}
+                          total={total}
+                          accent={collection.accent}
+                          logo={collection.logo}
+                          largeur={LARGEUR}
+                        />
+                      </Link>
                     </li>
                   ) : (
                     <li

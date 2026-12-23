@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CollectionDuManifeste } from "../collections/apercu";
-import { dateDuTirage, mesCartes } from "./historique";
+import { collectionDeLaCarte, dateDuTirage, mesCartes } from "./historique";
 
 const collection = (slug: string, nombre: number): CollectionDuManifeste => ({
   slug,
@@ -124,5 +124,31 @@ describe("dateDuTirage", () => {
     expect(dateDuTirage("2025-12-17T10:00:00Z", maintenant)).toBe(
       "17 décembre 2025",
     );
+  });
+});
+
+describe("collectionDeLaCarte", () => {
+  const minish = collection("minish-cap", 4);
+  const { parCollection } = mesCartes({
+    collections: [minish],
+    cartesPubliees: publiees(minish),
+    tirages: [
+      { carte_id: "minish-cap-04", tire_le: "2026-12-16T10:00:00Z" },
+      { carte_id: "minish-cap-02", tire_le: "2026-12-17T10:00:00Z" },
+    ],
+  });
+
+  it("mes cartes de la collection, dans l'ordre des numéros, et la position de la carte demandée", () => {
+    const trouvee = collectionDeLaCarte(parCollection, "minish-cap-04");
+    expect(trouvee?.cartes.map((c) => c.carte.id)).toEqual([
+      "minish-cap-02",
+      "minish-cap-04",
+    ]);
+    expect(trouvee).toMatchObject({ total: 4, index: 1 });
+  });
+
+  it("carte manquante ou inconnue : rien (page introuvable)", () => {
+    expect(collectionDeLaCarte(parCollection, "minish-cap-01")).toBeNull();
+    expect(collectionDeLaCarte(parCollection, "inconnue")).toBeNull();
   });
 });
