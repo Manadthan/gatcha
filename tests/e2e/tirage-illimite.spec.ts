@@ -74,7 +74,7 @@ test("deux tirages le même jour, deux cartes différentes ; l'accueil propose t
   ).toBeVisible();
 
   const premiere = await tirer();
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.getByRole("link", { name: "‹ Accueil", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Ta carte du jour t'attend" }),
   ).toBeVisible();

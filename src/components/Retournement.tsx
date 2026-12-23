@@ -153,7 +153,23 @@ export function Retournement({
             {erreur}
           </p>
         )}
-        {(etat === "revelee" || etat === "erreur") && (
+        {etat === "revelee" && revelee && (
+          <div className="flex flex-col gap-3">
+            <Link
+              href={`/cartes/${revelee.id}/fond`}
+              className="block w-full rounded-2xl bg-or py-3.5 text-lg font-bold text-sur-or"
+            >
+              Voir en fond d&apos;écran
+            </Link>
+            <Link
+              href="/cartes"
+              className="block w-full rounded-2xl border border-bordure py-3.5 text-lg font-bold"
+            >
+              Mon historique
+            </Link>
+          </div>
+        )}
+        {etat === "erreur" && (
           <Link
             href="/"
             className="block w-full rounded-2xl bg-or py-3.5 text-lg font-bold text-sur-or"
