@@ -98,3 +98,26 @@ export function dateDuTirage(tireLe: string, maintenant = new Date()): string {
     ? DATE.format(instant)
     : DATE_ANNEE.format(instant);
 }
+
+/**
+ * Carte en grand (US-08) : la collection de la carte demandée et seulement **mes** cartes de cette collection, dans
+ * l'ordre des numéros (on glisse de l'une à l'autre). `null` si la carte n'est pas à moi : page introuvable.
+ */
+export function collectionDeLaCarte(
+  parCollection: CollectionDeMesCartes[],
+  id: string,
+): {
+  collection: CollectionDuManifeste;
+  total: number;
+  cartes: { carte: CarteDuManifeste; tireLe: string }[];
+  index: number;
+} | null {
+  for (const { collection, total, cases } of parCollection) {
+    const cartes = cases.flatMap((c) =>
+      c.obtenue ? [{ carte: c.carte, tireLe: c.tireLe }] : [],
+    );
+    const index = cartes.findIndex((c) => c.carte.id === id);
+    if (index >= 0) return { collection, total, cartes, index };
+  }
+  return null;
+}

@@ -59,6 +59,20 @@ export const COMPTES_HISTORIQUE = {
   },
 } as const;
 
+/** Amis de la carte en grand (US-08), un par navigateur (carte.spec.ts). */
+export const COMPTES_CARTE = {
+  "iphone-13": {
+    email: "e2e-carte-chromium@exemple.fr",
+    password: "Mot-de-passe-e2e-51",
+    pseudo: "Carte-Chromium",
+  },
+  "iphone-13-webkit": {
+    email: "e2e-carte-webkit@exemple.fr",
+    password: "Mot-de-passe-e2e-52",
+    pseudo: "Carte-WebKit",
+  },
+} as const;
+
 /** Compte d'un autre site du projet (ADR-03) : app_metadata.sites sans « gatcha ». */
 export const AUTRE_SITE_TEST = {
   email: "e2e-autre-site@exemple.fr",

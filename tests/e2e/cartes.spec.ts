@@ -101,12 +101,18 @@ test("par collection : progression, cartes obtenues, manquantes en dos numérot�
   ).toBeVisible();
   const cases = section.getByRole("listitem");
   await expect(cases).toHaveCount(collection.cartes.length);
-  await expect(cases.nth(0)).toHaveAccessibleName(premiere!.titre);
+  await expect(
+    cases.nth(0).getByRole("link", { name: premiere!.titre, exact: true }),
+  ).toHaveAttribute("href", `/cartes/${premiere!.id}`);
   await expect(cases.nth(1)).toHaveAccessibleName(
     `N° ${deuxieme!.numero}, pas encore tirée`,
   );
   await expect(cases.nth(1).getByText(`N° ${deuxieme!.numero}`)).toBeVisible();
-  await expect(cases.nth(2)).toHaveAccessibleName(troisieme!.titre);
+  // Une carte manquante ne s'ouvre pas.
+  await expect(cases.nth(1).getByRole("link")).toHaveCount(0);
+  await expect(
+    cases.nth(2).getByRole("link", { name: troisieme!.titre, exact: true }),
+  ).toHaveAttribute("href", `/cartes/${troisieme!.id}`);
 
   // Une carte manquante ne laisse rien passer d'elle : ni titre ni image (ADR-02).
   const html = await page.content();
