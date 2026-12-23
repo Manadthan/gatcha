@@ -8,6 +8,8 @@ import { carteTiree, messageErreurTirage } from "@/lib/tirage/resultat";
 export type CarteRevelee = {
   /** false : la carte du jour était déjà tirée (autre onglet, autre appareil). */
   nouvelle: boolean;
+  /** Identifiant de la carte (« minish-cap-03 ») : lien vers son fond d'écran. */
+  id: string;
   carte: RectoDeCarte;
   collection: { nom: string; accent: string; logo: string };
   obtenues: number;
@@ -50,6 +52,7 @@ export async function tirerCarte(slug: string): Promise<ResultatTirage> {
     ok: true,
     revelee: {
       nouvelle: tiree.nouvelle,
+      id: carte.id,
       carte: { titre: carte.titre, numero: carte.numero, carte: carte.carte },
       collection: {
         nom: collection.nom,

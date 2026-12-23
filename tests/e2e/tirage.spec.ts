@@ -66,7 +66,7 @@ const carteRevelee = () =>
     .locator(".retournement-recto img.carte-illustration")
     .getAttribute("alt");
 
-test("tirer : le dos, « Tirer », le retournement, la carte révélée, puis l'accueil", async () => {
+test("tirer : le dos, « Tirer », le retournement, la carte révélée, son fond d'écran, puis l'accueil", async () => {
   await page.goto("/");
   await page
     .getByRole("link", {
@@ -96,8 +96,20 @@ test("tirer : le dos, « Tirer », le retournement, la carte révélée, puis l'
     page.getByText(`${collection.nom} · 1 / ${collection.cartes.length}`),
   ).toBeVisible();
 
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
-  await expect(page).toHaveURL("/");
+  // Carte révélée (maquette 03) : « Mon historique » et « Voir en fond d'écran », qui ouvre le fond de cette carte.
+  await expect(
+    page.getByRole("link", { name: "Mon historique", exact: true }),
+  ).toHaveAttribute("href", "/cartes");
+  const id = collection.cartes.find((c) => c.titre === titre)!.id;
+  await page
+    .getByRole("link", { name: "Voir en fond d'écran", exact: true })
+    .click();
+  await expect(page).toHaveURL(`/cartes/${id}/fond`);
+  await expect(
+    page.getByRole("img", { name: titre!, exact: true }),
+  ).toBeVisible();
+
+  await page.goto("/");
   await expect(page.getByText("Carte du jour", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: titre!, exact: true }),
